@@ -1,0 +1,14 @@
+{
+  "name": "stil-defteri-motor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stil Defteri storyboard'larını MP4'e çeviren render motoru",
+  "scripts": {
+    "render": "node render.js",
+    "ornekler": "node render.js ornekler/espresso.json cikti/espresso.mp4 && node render.js ornekler/ari.json cikti/ari.mp4 && node render.js ornekler/pisagor.json cikti/pisagor.mp4 && node render.js ornekler/aliskanlik.json cikti/aliskanlik.mp4 && node render.js ornekler/buyume.json cikti/buyume.mp4",
+    "denetim": "node denetim.js"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}

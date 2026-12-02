@@ -1,0 +1,81 @@
+{
+ "satir": {
+  "O1": [
+   "omer",
+   "Dostum, video kurgusu için CapCut zorunlu mu?"
+  ],
+  "O2": [
+   "omer",
+   "Açık kaynak mı?!"
+  ],
+  "O3": [
+   "omer",
+   "Peki ne kadar popüler?"
+  ],
+  "O4": [
+   "omer",
+   "Vay be."
+  ],
+  "O5": [
+   "omer",
+   "Tamam, ben de deneyeceğim."
+  ],
+  "O6": [
+   "omer",
+   "O zaman videolarımı bununla kurgularım."
+  ],
+  "O7": [
+   "omer",
+   "Takip et ve yoruma REPO yaz, repoyu DM'den göndereyim."
+  ],
+  "R1": [
+   "robot",
+   "Hayır. OpenCut diye bir editör var."
+  ],
+  "R2": [
+   "robot",
+   "Evet. Ücretsiz, MIT lisanslı ve kodu herkese açık."
+  ],
+  "R3": [
+   "robot",
+   "GitHub üzerinde doksan yedi bine yakın yıldızı var."
+  ],
+  "R4": [
+   "robot",
+   "Web, masaüstü ve mobil için tasarlanmış, CapCut'a alternatif bir video editörü."
+  ],
+  "R5": [
+   "robot",
+   "Kodu açık olduğu için kurup inceleyebilirsin."
+  ],
+  "R6": [
+   "robot",
+   "Yine de yeni bir proje, güncellemeleri takip et."
+  ]
+ },
+ "sira": [
+  "O1",
+  "R1",
+  "O2",
+  "R2",
+  "O3",
+  "R3",
+  "O4",
+  "R4",
+  "R5",
+  "O5",
+  "R6",
+  "O6",
+  "O7"
+ ],
+ "kin": {
+  "R1": "OpenCut|AÇIK KAYNAK",
+  "R2": "ÜCRETSİZ|MIT LİSANS",
+  "R3": "97K|YILDIZ",
+  "R4": "WEB · MASAÜSTÜ|MOBİL",
+  "R5": "KODU|AÇIK"
+ },
+ "repo": "OpenCut-app/OpenCut",
+ "ad": "OpenCut",
+ "kisa": "OpenCut"
+}

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#1d1030}canvas{display:block}</style></head><body>
+<canvas id="c" width="1440" height="1400"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../karakter.js"></script>
+<script>
+window.calistir = function(){
+  var c=document.getElementById('c'),x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,0,1400);g.addColorStop(0,'#3b1d5e');g.addColorStop(1,'#1a0f2e');x.fillStyle=g;x.fillRect(0,0,1440,1400);
+  var K=KARAKTER.kur(480,700,{isiklar:'neon'});
+  var pozlar=['konus','isaret','sasir','say','el','dusun'];
+  pozlar.forEach(function(p,i){var tv=K.ciz({t:1.0+i*.3,agiz:i%2?.7:.15,poz:p,pozGecis:1,kirp:0});x.drawImage(tv,(i%3)*480,Math.floor(i/3)*700);x.fillStyle='#fff';x.font='24px sans-serif';x.fillText(p,(i%3)*480+20,Math.floor(i/3)*700+40);});
+  return true;
+};
+</script></body></html>

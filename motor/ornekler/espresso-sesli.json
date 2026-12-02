@@ -1,0 +1,291 @@
+{
+ "stil": "mavikopya",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 4.847,
+   "etiket": "Kesit A–A",
+   "baslik": "Espresso 25 saniyede nasıl çıkar?",
+   "alt": "Bir fincanın arkasındaki mühendislik",
+   "seslendirme": "Bir fincan espresso, yirmi beş saniyelik bir mühendislik işidir.",
+   "kelimeZaman": [
+    [
+     0,
+     0.267
+    ],
+    [
+     0.348,
+     0.824
+    ],
+    [
+     0.906,
+     1.776
+    ],
+    [
+     1.95,
+     2.252
+    ],
+    [
+     2.299,
+     2.485
+    ],
+    [
+     2.508,
+     3.042
+    ],
+    [
+     3.077,
+     3.228
+    ],
+    [
+     3.309,
+     3.878
+    ],
+    [
+     3.924,
+     4.551
+    ]
+   ]
+  },
+  {
+   "tur": "imza",
+   "sure": 5.341,
+   "imza": {},
+   "seslendirme": "Su önce hazneden çekilir ve kazanda doksan üç dereceye ısınır.",
+   "kelimeZaman": [
+    [
+     5.143,
+     5.41
+    ],
+    [
+     5.48,
+     5.735
+    ],
+    [
+     5.817,
+     6.385
+    ],
+    [
+     6.444,
+     6.943
+    ],
+    [
+     7.221,
+     7.349
+    ],
+    [
+     7.43,
+     7.918
+    ],
+    [
+     7.976,
+     8.382
+    ],
+    [
+     8.464,
+     8.661
+    ],
+    [
+     8.731,
+     9.172
+    ],
+    [
+     9.23,
+     9.892
+    ]
+   ]
+  },
+  {
+   "tur": "akis",
+   "sure": 6.24,
+   "etiket": "Suyun yolu",
+   "baslik": "Hazneden fincana dört durak",
+   "dugumler": [
+    {
+     "ad": "Hazne",
+     "simge": "damla",
+     "not": "soğuk"
+    },
+    {
+     "ad": "Kazan",
+     "simge": "alev",
+     "not": "93 °C"
+    },
+    {
+     "ad": "Pompa",
+     "simge": "disli",
+     "not": "9 bar"
+    },
+    {
+     "ad": "Fincan",
+     "simge": "fincan",
+     "not": "36 g"
+    }
+   ],
+   "seslendirme": "Pompa onu, dokuz bar basınçla, sıkıştırılmış kahvenin içinden geçirir.",
+   "kelimeZaman": [
+    [
+     10.484,
+     10.937
+    ],
+    [
+     10.971,
+     11.494
+    ],
+    [
+     11.668,
+     12.051
+    ],
+    [
+     12.132,
+     12.318
+    ],
+    [
+     12.388,
+     13.142
+    ],
+    [
+     13.293,
+     14.129
+    ],
+    [
+     14.211,
+     14.733
+    ],
+    [
+     14.849,
+     15.36
+    ],
+    [
+     15.406,
+     16.08
+    ]
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 8.702,
+   "etiket": "Yöntem",
+   "baslik": "Espresso mu, filtre mi?",
+   "sol": {
+    "ad": "Espresso",
+    "simge": "disli",
+    "maddeler": [
+     "9 bar basınç",
+     "25 saniye"
+    ]
+   },
+   "sag": {
+    "ad": "Filtre",
+    "simge": "damla",
+    "maddeler": [
+     "Yer çekimi",
+     "4 dakika"
+    ]
+   },
+   "seslendirme": "Filtre kahvede yer çekimi dört dakikada iş görür; espressoda basınç, her şeyi yirmi beş saniyeye sığdırır.",
+   "kelimeZaman": [
+    [
+     16.776,
+     17.241
+    ],
+    [
+     17.299,
+     17.752
+    ],
+    [
+     17.821,
+     17.984
+    ],
+    [
+     18.054,
+     18.425
+    ],
+    [
+     18.46,
+     18.715
+    ],
+    [
+     18.75,
+     19.179
+    ],
+    [
+     19.249,
+     19.423
+    ],
+    [
+     19.516,
+     20.027
+    ],
+    [
+     20.306,
+     21.13
+    ],
+    [
+     21.188,
+     21.908
+    ],
+    [
+     22.082,
+     22.303
+    ],
+    [
+     22.419,
+     22.767
+    ],
+    [
+     22.976,
+     23.336
+    ],
+    [
+     23.382,
+     23.591
+    ],
+    [
+     23.638,
+     24.172
+    ],
+    [
+     24.241,
+     24.938
+    ]
+   ]
+  },
+  {
+   "tur": "kapanis",
+   "sure": 4.235,
+   "etiket": "Pafta 02",
+   "baslik": "Basınç + ısı + zaman = espresso",
+   "alt": "Stil Defteri",
+   "seslendirme": "Basınç, ısı ve zaman: işte espresso.",
+   "kelimeZaman": [
+    [
+     25.321,
+     26.006
+    ],
+    [
+     26.029,
+     26.285
+    ],
+    [
+     26.331,
+     26.436
+    ],
+    [
+     26.505,
+     27.016
+    ],
+    [
+     27.097,
+     27.411
+    ],
+    [
+     27.457,
+     28.514
+    ]
+   ]
+  }
+ ]
+}

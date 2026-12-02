@@ -1,0 +1,160 @@
+{
+ "stil": "risograf",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3.6,
+   "etiket": "Karşılaştırmalı anatomi",
+   "baslik": "Köpeğin kalbi bizimkine benzer mi?",
+   "alt": "Aynı plan, farklı ritim",
+   "seslendirme": "Köpeğin kalbi bizimkine ne kadar benziyor?",
+   "bolum": "giris"
+  },
+  {
+   "tur": "beden",
+   "sure": 7.5,
+   "etiket": "İnsan",
+   "baslik": "Senin kalbin",
+   "govde": "insan",
+   "ritim": 70,
+   "parcalar": [
+    {
+     "id": "kalp",
+     "ad": "Kalp",
+     "organ": "kalp",
+     "not": "dakikada 60-100"
+    },
+    {
+     "id": "akciger",
+     "ad": "Akciğer",
+     "organ": "akciger"
+    },
+    {
+     "id": "beyin",
+     "ad": "Beyin",
+     "organ": "beyin"
+    }
+   ],
+   "akislar": [
+    {
+     "yol": [
+      "kalp",
+      "akciger",
+      "kalp"
+     ],
+     "renk": "mavi",
+     "etiket": "akciğere giden"
+    },
+    {
+     "yol": [
+      "kalp",
+      "beyin"
+     ],
+     "renk": "kirmizi",
+     "etiket": "oksijenli kan"
+    }
+   ],
+   "vurgu": "kalp",
+   "yakinlas": true,
+   "seslendirme": "Senin kalbin dinlenirken dakikada altmış ile yüz kez atar ve kanı akciğerlerle beden arasında dolaştırır.",
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "beden",
+   "sure": 7.5,
+   "etiket": "Köpek",
+   "baslik": "Bir köpeğin kalbi",
+   "govde": "kopek",
+   "ritim": 110,
+   "parcalar": [
+    {
+     "id": "kalp",
+     "ad": "Kalp",
+     "organ": "kalp",
+     "not": "dakikada 60-140"
+    },
+    {
+     "id": "akciger",
+     "ad": "Akciğer",
+     "organ": "akciger"
+    },
+    {
+     "id": "beyin",
+     "ad": "Beyin",
+     "organ": "beyin"
+    }
+   ],
+   "akislar": [
+    {
+     "yol": [
+      "kalp",
+      "akciger",
+      "kalp"
+     ],
+     "renk": "mavi",
+     "etiket": "akciğere giden"
+    },
+    {
+     "yol": [
+      "kalp",
+      "beyin"
+     ],
+     "renk": "kirmizi",
+     "etiket": "oksijenli kan"
+    }
+   ],
+   "vurgu": "kalp",
+   "yakinlas": true,
+   "seslendirme": "Köpeğin kalbi de göğsünde, ön bacaklarının arkasında durur. Dinlenirken dakikada altmış ile yüz kırk kez atar.",
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 7,
+   "etiket": "Sonuç",
+   "baslik": "Ne aynı, ne farklı?",
+   "sol": {
+    "ad": "Aynı",
+    "simge": "heart",
+    "renk": "kirmizi",
+    "maddeler": [
+     "Dört odacık",
+     "İki dolaşım yolu",
+     "Aynı kan akışı"
+    ]
+   },
+   "sag": {
+    "ad": "Farklı",
+    "simge": "timer",
+    "renk": "mor",
+    "maddeler": [
+     "Köpekte daha hızlı",
+     "Irka göre değişir",
+     "Göğüs şekli farklı"
+    ]
+   },
+   "seslendirme": "İkisinin de kalbi dört odacıklıdır ve kanı aynı iki yoldan dolaştırır. Fark ritimdedir.",
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "sayi",
+   "sure": 6,
+   "etiket": "Küçük kalp, hızlı ritim",
+   "sayi": "600",
+   "baslik": "Bir farenin kalbi dakikada yaklaşık 600 kez atar",
+   "seslendirme": "Genel kural: hayvan küçüldükçe kalp hızlanır. Bir farenin kalbi dakikada altı yüz kez atabilir.",
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3.6,
+   "etiket": "Risograf",
+   "baslik": "Aynı plan, farklı ritim",
+   "alt": "Stil Defteri",
+   "seslendirme": "Aynı plan, farklı ritim.",
+   "bolum": "sonuc"
+  }
+ ]
+}

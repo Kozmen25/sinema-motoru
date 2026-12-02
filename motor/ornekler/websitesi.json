@@ -1,0 +1,76 @@
+{
+ "stil": "izometrik",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "İnternet",
+   "baslik": "Bir web sitesi nasıl açılır?",
+   "alt": "Adres çubuğundan ekrana"
+  },
+  {
+   "tur": "imza",
+   "sure": 10,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Adresten sayfaya",
+   "baslik": "Dört adımda bir sayfa",
+   "dugumler": [
+    {
+     "ad": "Tarayıcı",
+     "simge": "telefon",
+     "not": ""
+    },
+    {
+     "ad": "DNS",
+     "simge": "dunya",
+     "not": "adres"
+    },
+    {
+     "ad": "Sunucu",
+     "simge": "sunucu",
+     "not": ""
+    },
+    {
+     "ad": "Sayfa",
+     "simge": "dosya",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 6.5,
+   "etiket": "Hız",
+   "baslik": "Önbellek mi, sunucu mu?",
+   "sol": {
+    "ad": "Önbellek",
+    "simge": "kilit",
+    "maddeler": [
+     "Anında gelir",
+     "Eski olabilir"
+    ]
+   },
+   "sag": {
+    "ad": "Sunucu",
+    "simge": "sunucu",
+    "maddeler": [
+     "Her zaman güncel",
+     "Biraz bekletir"
+    ]
+   }
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "İzometrik Maket",
+   "baslik": "Her tık, küçük bir dünya turudur",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

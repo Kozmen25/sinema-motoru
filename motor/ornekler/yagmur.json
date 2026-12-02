@@ -1,0 +1,175 @@
+{
+ "stil": "kolaj",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3.6,
+   "etiket": "Su döngüsü",
+   "baslik": "Yağmur nereden gelir?",
+   "alt": "Bir damlanın yolculuğu",
+   "seslendirme": "Yağmur nereden gelir? Bir damlanın yolculuğuna bakalım.",
+   "bolum": "giris"
+  },
+  {
+   "tur": "imza",
+   "sure": 10,
+   "imza": {
+    "etiket": "Bir damlanın yolculuğu",
+    "basliklar": [
+     "Güneş deniz suyunu ısıtır",
+     "Su buharlaşıp yükselir",
+     "Buhar soğur, damlacık olur",
+     "Damlalar ağırlaşıp düşer"
+    ],
+    "adimlar": [
+     "Isınma",
+     "Buhar",
+     "Bulut",
+     "Yağmur"
+    ],
+    "simgeler": [
+     "waves",
+     "güneş",
+     "cloud",
+     "cloud-rain"
+    ],
+    "tasiyici": "droplet"
+   },
+   "seslendirme": "Güneş denizi ısıtır, su buhar olup yükselir. Yukarıda soğuyan buhar damlacıklara döner, damlalar ağırlaşınca yere düşer.",
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "diyagram",
+   "sure": 8.5,
+   "etiket": "Döngü",
+   "baslik": "Su hiç kaybolmaz, dolaşır",
+   "nesneler": [
+    {
+     "id": "bulut",
+     "ad": "Bulut",
+     "simge": "cloud",
+     "x": 0.5,
+     "y": 0.05,
+     "boy": "b",
+     "not": "yoğuşma"
+    },
+    {
+     "id": "gunes",
+     "ad": "Güneş",
+     "simge": "gunes",
+     "x": 0.06,
+     "y": 0.1,
+     "boy": "k"
+    },
+    {
+     "id": "deniz",
+     "ad": "Deniz",
+     "simge": "waves",
+     "x": 0.1,
+     "y": 0.92,
+     "boy": "o"
+    },
+    {
+     "id": "dag",
+     "ad": "Dağ",
+     "simge": "mountain-snow",
+     "x": 0.9,
+     "y": 0.35,
+     "boy": "o",
+     "not": "yağış"
+    },
+    {
+     "id": "nehir",
+     "ad": "Nehir",
+     "simge": "droplets",
+     "x": 0.72,
+     "y": 0.95,
+     "boy": "o"
+    }
+   ],
+   "baglantilar": [
+    {
+     "a": "deniz",
+     "b": "bulut",
+     "etiket": "buharlaşma"
+    },
+    {
+     "a": "bulut",
+     "b": "dag"
+    },
+    {
+     "a": "dag",
+     "b": "nehir"
+    },
+    {
+     "a": "nehir",
+     "b": "deniz",
+     "etiket": "akış"
+    }
+   ],
+   "vurgu": "bulut",
+   "seslendirme": "Denizden yükselen su bulut olur, dağlara yağar, nehirlerle yeniden denize döner. Su kaybolmaz, döner durur.",
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 7,
+   "etiket": "Sık yanlış",
+   "baslik": "Bulut buhar mıdır?",
+   "sol": {
+    "ad": "Yanlış",
+    "simge": "wind",
+    "maddeler": [
+     "Bulut su buharıdır",
+     "Buharı görebiliriz"
+    ]
+   },
+   "sag": {
+    "ad": "Doğru",
+    "simge": "droplets",
+    "maddeler": [
+     "Bulut minik damlacıktır",
+     "Buhar görünmez"
+    ]
+   },
+   "seslendirme": "Bulutu buhar sanırız ama buhar görünmez. Gördüğümüz şey, havada asılı milyarlarca minik su damlacığıdır.",
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "akis",
+   "bolum": "sonuc",
+   "sure": 6,
+   "etiket": "Özet",
+   "baslik": "Her damla bir döngünün parçası",
+   "dugumler": [
+    {
+     "ad": "Isınma",
+     "simge": "sun",
+     "renk": "sari",
+     "not": "güneş"
+    },
+    {
+     "ad": "Buhar",
+     "simge": "wind",
+     "renk": "gri",
+     "not": "yükselir"
+    },
+    {
+     "ad": "Bulut",
+     "simge": "cloud",
+     "renk": "mavi",
+     "not": "damlacık"
+    },
+    {
+     "ad": "Yağmur",
+     "simge": "cloud-rain",
+     "renk": "mavi",
+     "not": "düşer"
+    }
+   ],
+   "seslendirme": "Isınma, buhar, bulut, yağmur: her damla bu döngünün bir parçası."
+  }
+ ]
+}

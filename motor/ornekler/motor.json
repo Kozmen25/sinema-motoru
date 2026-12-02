@@ -1,0 +1,190 @@
+{
+ "stil": "mavikopya",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 4.4,
+   "etiket": "Otomotiv",
+   "baslik": "Araba motoru nasıl çalışır?",
+   "alt": "Dört zamanlı motorun içi",
+   "seslendirme": "Arabayı hareket ettiren şey, art arda tekrarlanan küçük patlamalardır.",
+   "bolum": "giris"
+  },
+  {
+   "tur": "beden",
+   "sure": 8,
+   "etiket": "Kesit A–A",
+   "baslik": "Bir silindirin içi",
+   "govde": "motor",
+   "parcalar": [
+    {
+     "id": "buji",
+     "ad": "Buji",
+     "organ": "buji",
+     "not": "kıvılcım"
+    },
+    {
+     "id": "emme",
+     "ad": "Emme supabı",
+     "organ": "emme",
+     "not": "hava girer"
+    },
+    {
+     "id": "egzoz",
+     "ad": "Egzoz supabı",
+     "organ": "egzoz",
+     "not": "gaz çıkar"
+    },
+    {
+     "id": "piston",
+     "ad": "Piston",
+     "organ": "piston",
+     "not": "iner, çıkar"
+    },
+    {
+     "id": "krank",
+     "ad": "Krank mili",
+     "organ": "krank",
+     "not": "döner"
+    }
+   ],
+   "akislar": [],
+   "vurgu": "piston",
+   "yakinlas": false,
+   "seslendirme": "Silindirin içinde bir piston iner ve çıkar. Dört adım hep aynı sırayla döner: emme, sıkıştırma, ateşleme, egzoz.",
+   "bolum": "giris"
+  },
+  {
+   "tur": "beden",
+   "sure": 8,
+   "etiket": "Detay B",
+   "baslik": "Asıl güç ateşlemede doğar",
+   "govde": "motor",
+   "parcalar": [
+    {
+     "id": "buji",
+     "ad": "Buji",
+     "organ": "buji",
+     "not": "kıvılcım"
+    },
+    {
+     "id": "yanma",
+     "ad": "Yanma odası",
+     "organ": "yanma",
+     "not": "patlama"
+    },
+    {
+     "id": "piston",
+     "ad": "Piston",
+     "organ": "piston",
+     "not": "aşağı itilir"
+    }
+   ],
+   "akislar": [],
+   "vurgu": "yanma",
+   "yakinlas": true,
+   "seslendirme": "Sıkışan yakıt ve hava karışımını buji ateşler. Patlama pistonu güçle aşağı iter; asıl güç bu anda doğar.",
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "akis",
+   "sure": 7,
+   "etiket": "Döngü",
+   "baslik": "Dört zaman, bir tur",
+   "dugumler": [
+    {
+     "ad": "Emme",
+     "simge": "wind",
+     "renk": "mavi",
+     "not": "hava girer"
+    },
+    {
+     "ad": "Sıkıştırma",
+     "simge": "shrink",
+     "renk": "mor",
+     "not": "basınç"
+    },
+    {
+     "ad": "Ateşleme",
+     "simge": "flame",
+     "renk": "turuncu",
+     "not": "güç"
+    },
+    {
+     "ad": "Egzoz",
+     "simge": "cloud",
+     "renk": "gri",
+     "not": "gaz çıkar"
+    }
+   ],
+   "seslendirme": "Emme, sıkıştırma, ateşleme, egzoz. Krank mili bu hareketi tekerleği çeviren dönüşe çevirir.",
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 7,
+   "etiket": "Fark",
+   "baslik": "Benzinli mi, dizel mi?",
+   "sol": {
+    "ad": "Benzinli",
+    "simge": "zap",
+    "renk": "sari",
+    "maddeler": [
+     "Buji kıvılcımıyla yanar",
+     "Daha az sıkıştırır"
+    ]
+   },
+   "sag": {
+    "ad": "Dizel",
+    "simge": "thermometer",
+    "renk": "turuncu",
+    "maddeler": [
+     "Sıkışan sıcak havada yanar",
+     "Ateşleme bujisi yok"
+    ]
+   },
+   "seslendirme": "Benzinliyi buji ateşler. Dizelde ise sıkışıp ısınan havada yakıt kendiliğinden tutuşur.",
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "beden",
+   "bolum": "sonuc",
+   "sure": 5.2,
+   "etiket": "Özet",
+   "baslik": "Her tur dört küçük adım",
+   "govde": "motor",
+   "parcalar": [
+    {
+     "id": "emme",
+     "ad": "Emme",
+     "organ": "emme",
+     "not": "hava girer"
+    },
+    {
+     "id": "piston",
+     "ad": "Sıkıştırma",
+     "organ": "piston",
+     "not": "basınç"
+    },
+    {
+     "id": "buji",
+     "ad": "Ateşleme",
+     "organ": "buji",
+     "not": "güç"
+    },
+    {
+     "id": "egzoz",
+     "ad": "Egzoz",
+     "organ": "egzoz",
+     "not": "gaz çıkar"
+    }
+   ],
+   "akislar": [],
+   "vurgu": "piston",
+   "yakinlas": false,
+   "seslendirme": "Emme, sıkıştırma, ateşleme, egzoz: motorun sırrı bu dört küçük adımda."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#1d1030}canvas{display:block}</style></head><body>
+<canvas id="c" width="1440" height="1400"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../karakter.js"></script>
+<script>
+window.calistir = function(){
+  var c=document.getElementById('c'),x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,0,1400);g.addColorStop(0,'#3b1d5e');g.addColorStop(1,'#1a0f2e');x.fillStyle=g;x.fillRect(0,0,1440,1400);
+  var K=KARAKTER.kur(480,700,{isiklar:'neon'});
+  ['konus','isaret','sasir','say','dusun'].forEach(function(p,i){var tv=K.ciz({t:1.0+i*.3,agiz:i%2?.6:.1,poz:p,pozGecis:1,kirp:0});x.drawImage(tv,(i%3)*480,Math.floor(i/3)*700);x.fillStyle='#fff';x.font='24px sans-serif';x.fillText(p,(i%3)*480+20,Math.floor(i/3)*700+40);});
+  /* yakın el */
+  var K2=KARAKTER.kur(480,700,{isiklar:'neon'}); K2.kamera.position.set(0,1.78,2.1); K2.kamera.lookAt(0,1.76,0);
+  var tv=K2.ciz({t:1,poz:'isaret',pozGecis:1,kirp:0}); x.drawImage(tv,960,700);
+  return true;
+};
+</script></body></html>

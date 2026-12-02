@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Stil Defteri — Sinema (@omershowr)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@500;600;700&display=swap">
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="karakter-ref.js"></script>
+<script>
+/*
+  Sinema modu: tam kare 3B sahneler, Ömer karakteri + robot arkadaş diyalogu,
+  kamera hareketi, üstte koyu kutulu altyazı, parlayan 3B kelimeler, glitch geçiş, açılışta beyaz flaş.
+  Veri (window.hazirla): { genislik, yukseklik, cekimler:[...], agizO:[], agizR:[], fps }
+*/
+var T = THREE, W = 720, H = 1280, V = null;
+var tuval = document.getElementById('c'), ctx = tuval.getContext('2d');
+var gl = document.createElement('canvas'), tmp = document.createElement('canvas'), tc = tmp.getContext('2d');
+var R3 = null, KAM = null, O = null, ROB = null, ORT = {};
+function yum(f) { f = Math.max(0, Math.min(1, f)); return f * f * (3 - 2 * f); }
+function cik(f) { f = Math.max(0, Math.min(1, f)); return 1 - Math.pow(1 - f, 3); }
+function elastik(f) { f = Math.max(0, Math.min(1, f)); if (f === 0 || f === 1) return f; return Math.pow(2, -10 * f) * Math.sin((f * 10 - .75) * (2 * Math.PI / 3)) + 1; }
+function hash(n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
+function C(hex) { return new T.Color(hex).convertSRGBToLinear(); }
+function mat(hex, o) { o = o || {}; var m = new T.MeshPhysicalMaterial({ color: C(hex), roughness: o.p != null ? o.p : .55, metalness: o.m || 0, clearcoat: o.cc || 0, clearcoatRoughness: .3 }); if (o.e) { m.emissive = C(o.e); m.emissiveIntensity = o.ei || 1; } if (o.saydam != null) { m.transparent = true; m.opacity = o.saydam; } return m; }
+function mesh(g, m, x, y, z) { var a = new T.Mesh(g, m); a.position.set(x || 0, y || 0, z || 0); a.castShadow = a.receiveShadow = true; return a; }
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function tuvalDoku(w, h, ciz) { var c = document.createElement('canvas'); c.width = w; c.height = h; ciz(c.getContext('2d'), w, h); var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t._c = c; return t; }
+
+/* ---------- bulanık şehir ışıkları (alan derinliği hissi) ---------- */
+function bokeh(w, h, tohum, renkler, zemin) {
+  return tuvalDoku(w, h, function (x) {
+    var g = x.createLinearGradient(0, 0, 0, h); zemin.forEach(function (z, i) { g.addColorStop(i / (zemin.length - 1), z); }); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    for (var i = 0; i < 260; i++) {
+      var px = hash(tohum + i) * w, py = hash(tohum * 3 + i * 7) * h * .95, r = 6 + hash(i * 13 + tohum) * 30, c = renkler[i % renkler.length];
+      var rg = x.createRadialGradient(px, py, 0, px, py, r); rg.addColorStop(0, c.replace('A', (.5 + hash(i) * .45).toFixed(2))); rg.addColorStop(.7, c.replace('A', (.25 + hash(i * 2) * .2).toFixed(2))); rg.addColorStop(1, c.replace('A', '0'));
+      x.fillStyle = rg; x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill();
+    }
+  });
+}
+
+/* ---------- robot arkadaş: turuncu, yuvarlak, koyu vizör, parlayan gözler ---------- */
+function robotKur() {
+  /* referans robot: turuncu yuvarlak gövde, geniş siyah vizör, beyaz yuvarlak gözler, büyük sarı karın,
+     kısa turuncu kollar ve bacaklar, sarı yarım küre ayaklar, ucu parlayan anten */
+  var g = new T.Group(), ic = new T.Group(); g.add(ic);
+  var turuncu = mat(0xe8603a, { p: .42, cc: .35 }), sari = mat(0xf3b24a, { p: .5, cc: .2 }), siyah = mat(0x0b0b10, { p: .15, cc: 1 });
+  var goz = new T.MeshBasicMaterial({ color: C(0xf6f6f2) });
+  var govde = mesh(new T.SphereGeometry(.34, 64, 48), turuncu); govde.scale.set(1, .98, .92); ic.add(govde);
+  var viz = mesh(new T.SphereGeometry(.2, 64, 48), siyah, 0, .1, .22); viz.scale.set(1.32, .55, .55); ic.add(viz);
+  var gozler = [-1, 1].map(function (s) { var e = mesh(new T.SphereGeometry(.042, 32, 20), goz, s * .088, .105, .325); e.scale.set(1, 1, .35); ic.add(e); return e; });
+  var gobek = mesh(new T.SphereGeometry(.24, 48, 32), sari, 0, -.12, .15); gobek.scale.set(1.12, .78, .55); ic.add(gobek);
+  var anten = mesh(new T.CylinderGeometry(.012, .012, .2, 8), mat(0x6a2a18), 0, .43, 0); ic.add(anten);
+  var top = mesh(new T.SphereGeometry(.042, 20, 14), mat(0xffc24a, { e: 0xffa020, ei: 1.1 }), 0, .54, 0); ic.add(top);
+  var kollar = [-1, 1].map(function (s) { var k = new T.Group(); k.position.set(s * .32, .0, 0); var m = mesh(new T.SphereGeometry(.065, 20, 16), turuncu, s * .05, -.08, 0); m.scale.set(.85, 1.7, .85); k.add(m); ic.add(k); return k; });
+  [-1, 1].forEach(function (s) {
+    ic.add(mesh(new T.CylinderGeometry(.042, .042, .14, 12), turuncu, s * .12, -.37, .02));
+    var a = mesh(new T.SphereGeometry(.075, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), sari, s * .12, -.46, .05); a.scale.set(1, .7, 1.35); ic.add(a);
+  });
+  g.userData = { ic: ic, gozler: gozler, kollar: kollar, top: top };
+  return g;
+}
+function robotCiz(r, t, ag, duygu) {
+  var u = r.userData; duygu = duygu || 'normal';
+  u.ic.position.y = Math.sin(t * 2.4) * .04;
+  u.ic.rotation.z = Math.sin(t * 1.3) * .06 + (duygu === 'omuz' ? Math.sin(t * 6) * .05 : 0);
+  u.ic.rotation.x = -ag * .12;
+  var kp = (t + .7) % 3.1, kirp = kp < .12 ? Math.sin(kp / .12 * Math.PI) : 0;
+  var gy = 1.3 * (1 - kirp * .9) * (1 - ag * .35) * (duygu === 'mutlu' ? .55 : 1);
+  u.gozler.forEach(function (e) { e.scale.y = Math.max(.08, gy * .78); e.scale.x = 1 + ag * .2; });
+  u.top.material.emissiveIntensity = 1 + ag * 2.5;
+  var kol = duygu === 'el' ? -2.4 + Math.sin(t * 10) * .35 : duygu === 'omuz' ? -1.2 : Math.sin(t * 3) * .1 - ag * .5;
+  u.kollar[0].rotation.z = -kol * .6 - .1; u.kollar[1].rotation.z = (duygu === 'el' ? .1 : kol * .6 + .1);
+}
+
+/* ---------- ortamlar ---------- */
+function isik(s, o) {
+  o = o || {};
+  s.add(new T.HemisphereLight(C(o.gok || 0xbfc8ff), C(o.yer || 0x2a2030), o.hem || .45));
+  var ana = new T.DirectionalLight(C(o.ana || 0xffe2c4), o.anaG || 1.6); ana.position.set(-3, 6, 5); ana.castShadow = true;
+  ana.shadow.mapSize.set(1024, 1024); ana.shadow.camera.left = -6; ana.shadow.camera.right = 6; ana.shadow.camera.top = 6; ana.shadow.camera.bottom = -6; ana.shadow.bias = -.0008; ana.shadow.radius = 4;
+  s.add(ana);
+  var k1 = new T.DirectionalLight(C(o.kenar1 || 0xff5db1), o.k1G || .9); k1.position.set(-5, 3, -5); s.add(k1);
+  var k2 = new T.DirectionalLight(C(o.kenar2 || 0x4fd8ff), o.k2G || .9); k2.position.set(5, 3, -5); s.add(k2);
+  return ana;
+}
+function zeminEkle(s, renk, p) { var z = mesh(new T.PlaneGeometry(60, 60), mat(renk, { p: p || .85 })); z.rotation.x = -Math.PI / 2; z.castShadow = false; s.add(z); return z; }
+function arkaPlan(s, doku, z, w, h, y) { var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: doku, toneMapped: false })); m.position.set(0, y || h / 2 - 2, z); s.add(m); return m; }
+function yaziDoku(metin, renk, boy, w, h, alt) {
+  return tuvalDoku(w || 1024, h || 256, function (x, w2, h2) {
+    x.clearRect(0, 0, w2, h2); x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '800 ' + (boy || 120) + 'px "Bricolage Grotesque", sans-serif'; x.shadowColor = renk; x.shadowBlur = 30; x.fillStyle = '#ffffff'; x.fillText(metin, w2 / 2, h2 * (alt ? .38 : .5));
+    if (alt) { x.font = '600 ' + Math.round((boy || 120) * .42) + 'px Inter, sans-serif'; x.shadowBlur = 12; x.fillStyle = renk; x.fillText(alt, w2 / 2, h2 * .78); }
+  });
+}
+function etiketPlan(doku, w, h) { var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: doku, transparent: true, depthWrite: false, toneMapped: false })); return m; }
+
+function ortamlariKur() {
+  /* 1. ODA: gece masa başı; sandalyede oturuyor, elleri klavyede, robot masada; arkada bulanık şehir */
+  (function () {
+    var s = new T.Scene(); s.background = C(0x0b0b18); s.fog = new T.Fog(C(0x0b0b18), 10, 24);
+    isik(s, { ana: 0xffd2a6, anaG: 1.1, hem: .35, kenar1: 0xff7ab8, kenar2: 0x6fb8ff });
+    var ekran = new T.PointLight(C(0x8fb8ff), 2.0, 6); ekran.position.set(.2, 2.3, 2.6); s.add(ekran);
+    var lamba = new T.PointLight(C(0xffa65a), 2.6, 6); lamba.position.set(-1.5, 2.3, 1.0); s.add(lamba);
+    zeminEkle(s, 0x15131c);
+    arkaPlan(s, bokeh(1024, 1400, 3, ['rgba(255,196,120,A)', 'rgba(255,170,90,A)', 'rgba(120,180,255,A)', 'rgba(255,240,200,A)', 'rgba(255,120,160,A)'], ['#070814', '#141a33', '#1d1430']), -6, 18, 20, 8);
+    var ahsap = mat(0x3a271d, { p: .55 }), koyu = mat(0x231813, { p: .7 });
+    var masa = mesh(new T.BoxGeometry(3.6, .1, 1.2), ahsap, 0, 1.25, 1.05); s.add(masa);
+    [[-1.7, .55], [1.7, .55], [-1.7, 1.55], [1.7, 1.55]].forEach(function (q) { s.add(mesh(new T.BoxGeometry(.08, 1.2, .08), koyu, q[0], .62, q[1])); });
+    var klavye = mesh(new T.BoxGeometry(1.1, .04, .36), mat(0x1a1a22, { p: .4 }), -.05, 1.32, .78); s.add(klavye);
+    var tus = tuvalDoku(512, 160, function (x, w, h) { x.fillStyle = '#121218'; x.fillRect(0, 0, w, h); for (var j = 0; j < 4; j++) for (var i = 0; i < 14; i++) { x.fillStyle = (i + j) % 7 ? '#2a2a36' : '#ff3ea5'; rr(x, 8 + i * 35.5, 8 + j * 37, 30, 30, 5); x.fill(); } });
+    var ust = new T.Mesh(new T.PlaneGeometry(1.07, .34), new T.MeshStandardMaterial({ map: tus, emissive: C(0x331122), emissiveIntensity: .4, roughness: .5 })); ust.rotation.x = -Math.PI / 2; ust.position.set(-.05, 1.342, .78); s.add(ust);
+    var mouse = mesh(new T.SphereGeometry(.06, 20, 12), mat(0x1a1a22, { p: .3 }), .75, 1.32, .85); mouse.scale.set(1, .5, 1.4); s.add(mouse);
+    var kupa = mesh(new T.CylinderGeometry(.09, .08, .2, 24), mat(0xe9e4dc, { p: .3, cc: .5 }), -1.2, 1.4, .9); s.add(kupa);
+    /* masa lambası */
+    var lAyak = mesh(new T.CylinderGeometry(.12, .14, .04, 24), koyu, -1.45, 1.32, 1.3); s.add(lAyak);
+    var lKol = mesh(new T.CylinderGeometry(.018, .018, .6, 8), koyu, -1.45, 1.62, 1.3); s.add(lKol);
+    var lBas = mesh(new T.ConeGeometry(.14, .18, 24, 1, true), mat(0x2c2c34, { p: .4 }), -1.38, 1.92, 1.2); lBas.rotation.z = -.6; s.add(lBas);
+    var ampul = mesh(new T.SphereGeometry(.05, 12, 8), mat(0xffd9a0, { e: 0xffb060, ei: 3 }), -1.36, 1.87, 1.2); s.add(ampul);
+    /* sandalye */
+    var sandalye = mat(0x1d1d26, { p: .5 });
+    var oturak = mesh(new T.BoxGeometry(.8, .1, .7), sandalye, 0, .86, -.05); s.add(oturak);
+    var sirt = mesh(new T.BoxGeometry(.78, .95, .1), sandalye, 0, 1.45, -.45); sirt.rotation.x = -.08; s.add(sirt);
+    s.add(mesh(new T.CylinderGeometry(.04, .04, .7, 10), mat(0x777780, { p: .3, m: .8 }), 0, .45, -.05));
+    ORT.oda = { s: s, otur: true, omer: { p: [0, .96, 0], ry: 0 }, robot: { p: [.95, 1.82, .75], ry: -.5 } };
+  })();
+  /* 2. PARA: lavanta boşlukta uçuşan altın paralar ve banknotlar */
+  (function () {
+    var s = new T.Scene();
+    s.background = tuvalDoku(16, 512, function (x, w, h) { var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#c9c3f4'); g.addColorStop(.6, '#8f88d8'); g.addColorStop(1, '#4b4392'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+    isik(s, { ana: 0xfff1e0, anaG: 1.5, hem: .7, gok: 0xe7e3ff, yer: 0x5a4f9a, kenar1: 0xffffff, kenar2: 0xb8a8ff, k1G: .6, k2G: .6 });
+    var altin = mat(0xf2c14e, { p: .25, m: .9, cc: .5 }), yesil = mat(0x5fae6e, { p: .7 });
+    var N = 140, para = new T.InstancedMesh(new T.CylinderGeometry(.16, .16, .035, 28), altin, N), nota = new T.InstancedMesh(new T.BoxGeometry(.42, .01, .2), yesil, 60);
+    para.castShadow = nota.castShadow = true; s.add(para); s.add(nota);
+    var dum = new T.Object3D();
+    ORT.para = { s: s, omer: { p: [0, -.2, 0], ry: 0 }, robot: { p: [.9, 1.5, 1.2], ry: -.4 },
+      guncelle: function (t, lt, c) {
+        var hiz = c.ozel && c.ozel.patlama ? cik(lt / 1.2) : 1;
+        for (var i = 0; i < N; i++) { var a = hash(i) * 6.28, r = 1 + hash(i * 3) * 4.5, y = (hash(i * 7) * 9 - 2 - t * (.35 + hash(i * 5) * .5)) % 9; if (y < -3) y += 9; dum.position.set(Math.cos(a + t * .1) * r * hiz, y + 1, Math.sin(a + t * .1) * r * .8 - 1.5); dum.rotation.set(t * (1 + hash(i * 2)) + i, t * .7 + i, 0); dum.updateMatrix(); para.setMatrixAt(i, dum.matrix); }
+        for (var j = 0; j < 60; j++) { var a2 = hash(j + 99) * 6.28, r2 = 1.5 + hash(j * 4) * 4, y2 = (hash(j * 9) * 9 - t * (.25 + hash(j) * .3)) % 9; if (y2 < -3) y2 += 9; dum.position.set(Math.cos(a2) * r2, y2 + 1, Math.sin(a2) * r2 * .7 - 2); dum.rotation.set(Math.sin(t * 2 + j) * .8, t + j, Math.cos(t * 1.7 + j) * .6); dum.updateMatrix(); nota.setMatrixAt(j, dum.matrix); }
+        para.instanceMatrix.needsUpdate = nota.instanceMatrix.needsUpdate = true;
+      } };
+  })();
+  /* 3. SAHNE: spot ışığında altın kupa (rekor) */
+  (function () {
+    var s = new T.Scene(); s.background = C(0x07060c); s.fog = new T.Fog(C(0x07060c), 8, 20);
+    isik(s, { ana: 0xffe6c2, anaG: .5, hem: .2 });
+    var spot = new T.SpotLight(C(0xfff0d0), 6, 14, .42, .5, 1); spot.position.set(0, 8, 2); spot.target.position.set(0, 0, 0); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); s.add(spot); s.add(spot.target);
+    zeminEkle(s, 0x1a1720, .6);
+    var isin = new T.Mesh(new T.ConeGeometry(2.4, 8, 48, 1, true), new T.MeshBasicMaterial({ color: C(0xffe7b8), transparent: true, opacity: .07, side: T.DoubleSide, depthWrite: false })); isin.position.set(0, 4, 0); s.add(isin);
+    var kaide = mesh(new T.CylinderGeometry(.7, .8, .8, 48), mat(0x23202a, { p: .4, cc: .4 }), 0, .4, 0); s.add(kaide);
+    var profil = [[0, 0], [.42, 0], [.42, .08], [.18, .14], [.12, .3], [.14, .5], [.5, .8], [.62, 1.35], [.58, 1.38], [.46, .95], [0, .82]].map(function (p) { return new T.Vector2(p[0], p[1]); });
+    var kupa = mesh(new T.LatheGeometry(profil, 64), mat(0xf2c14e, { p: .18, m: 1, cc: .6 }), 0, .8, 0); s.add(kupa);
+    [-1, 1].forEach(function (k) { var kulp = mesh(new T.TorusGeometry(.22, .045, 12, 32, Math.PI), mat(0xf2c14e, { p: .18, m: 1 }), k * .62, 1.95, 0); kulp.rotation.z = k * -Math.PI / 2; s.add(kulp); });
+    ORT.sahne = { s: s, kupa: kupa, omer: { p: [-1.9, 1.37, .6], ry: .45 }, robot: { p: [1.3, .45, .9], ry: -.4 },
+      guncelle: function (t) { kupa.rotation.y = t * .5; } };
+  })();
+  /* 4. KIYAS: ızgaralı zeminde yükselen iki parlayan sütun */
+  (function () {
+    var s = new T.Scene(); s.background = C(0x080a16); s.fog = new T.Fog(C(0x080a16), 10, 26);
+    isik(s, { ana: 0xffe2c4, anaG: 1.0, hem: .3 });
+    zeminEkle(s, 0x0e1020, .5);
+    var izg = new T.GridHelper(40, 40, C(0x7b5cff), C(0x2a2558)); izg.position.y = .005; s.add(izg);
+    arkaPlan(s, bokeh(1024, 1024, 21, ['rgba(120,150,255,A)', 'rgba(255,90,180,A)', 'rgba(90,240,255,A)'], ['#05060f', '#0b0f24', '#090718']), -9, 30, 18, 6);
+    function sutun(x, renk) {
+      var g = new T.Group(); g.position.set(x, 0, 0); s.add(g);
+      var m = new T.Mesh(new T.BoxGeometry(.72, 1, .72), new T.MeshPhysicalMaterial({ color: C(renk), emissive: C(renk), emissiveIntensity: .9, roughness: .2, clearcoat: 1, transparent: true, opacity: .92 }));
+      m.position.y = .5; g.add(m); var isk = new T.PointLight(C(renk), 2.5, 6); isk.position.set(0, 1, 1.2); g.add(isk);
+      var et = etiketPlan(yaziDoku(' ', '#fff', 100), 1.35, .34); et.position.set(0, 1.4, .6); g.add(et);
+      return { g: g, m: m, et: et, doku: null };
+    }
+    var A = sutun(-.6, 0x3d7bff), B = sutun(.6, 0xff3ea5);
+    ORT.kiyas = { s: s, A: A, B: B, omer: { p: [-3.2, 1.37, 1.5], ry: .55 }, robot: { p: [3.1, .45, 1.6], ry: -.6 },
+      guncelle: function (t, lt, c) {
+        var o = c.ozel || {}, hA = o.hA || 2.2, hB = o.hB || 2.85, f1 = cik((lt - (o.tA || .3)) / 1.1), f2 = o.tB != null ? cik((lt - o.tB) / 1.1) : 0;
+        if (o.hepsi) { f1 = 1; f2 = 1; }
+        [[A, hA, f1, o.etA], [B, hB, f2, o.etB]].forEach(function (q) {
+          var h = Math.max(.02, q[1] * q[2]); q[0].m.scale.y = h; q[0].m.position.y = h / 2; q[0].et.position.y = h + .5; q[0].et.material.opacity = q[2];
+          if (q[3] && q[0].etAd !== q[3].join('|')) { q[0].etAd = q[3].join('|'); q[0].et.material.map = yaziDoku(q[3][0], q[0] === A ? '#7fb2ff' : '#ff8fd0', 120, 1024, 256, q[3][1]); q[0].et.material.needsUpdate = true; }
+        });
+      } };
+  })();
+  /* 5. KUTU: yağan oyun kutuları kule oluşturur */
+  (function () {
+    var s = new T.Scene(); s.background = C(0x0d0916); s.fog = new T.Fog(C(0x0d0916), 9, 24);
+    isik(s, { ana: 0xffe2c4, anaG: 1.3, hem: .4 });
+    zeminEkle(s, 0x17121f, .7);
+    arkaPlan(s, bokeh(1024, 1024, 41, ['rgba(255,90,180,A)', 'rgba(255,190,120,A)', 'rgba(150,120,255,A)'], ['#0a0612', '#160c24', '#0d0716']), -9, 30, 18, 6);
+    var kapak = tuvalDoku(256, 360, function (x, w, h) { var g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#ff3ea5'); g.addColorStop(.55, '#7b5cff'); g.addColorStop(1, '#1ec8ff'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, h * .78, w, h * .22); x.fillStyle = '#fff'; x.font = '800 120px "Bricolage Grotesque"'; x.textAlign = 'center'; x.fillText('6', w / 2, h * .55); });
+    var N = 420, kutu = new T.InstancedMesh(new T.BoxGeometry(.34, .46, .06), new T.MeshStandardMaterial({ map: kapak, roughness: .35 }), N); kutu.castShadow = kutu.receiveShadow = true; s.add(kutu);
+    var dum = new T.Object3D();
+    ORT.kutu = { s: s, omer: { p: [-2.1, 1.37, 2.2], ry: .4 }, robot: { p: [2.2, .45, 2.4], ry: -.5 },
+      guncelle: function (t, lt) {
+        for (var i = 0; i < N; i++) {
+          var kat = Math.floor(i / 60), sira = i % 60, sx = (sira % 12) - 5.5, sz = Math.floor(sira / 12) - 2;
+          var t0 = i * .006, f = Math.max(0, Math.min(1, (lt - t0) / .5)), dusus = 1 - f * f;
+          dum.position.set(sx * .4, .23 + kat * .47 + dusus * 7, sz * .4 - 1.2); dum.rotation.set(dusus * 2 * hash(i), dusus * 3 * hash(i * 2), dusus * hash(i * 3));
+          if (lt < t0) dum.position.y = 99;
+          dum.updateMatrix(); kutu.setMatrixAt(i, dum.matrix);
+        }
+        kutu.instanceMatrix.needsUpdate = true;
+      } };
+  })();
+  /* 6. PC: spotta bir monitör; ekranda glitch'li "TARİH YOK" */
+  (function () {
+    var s = new T.Scene(); s.background = C(0x050508); s.fog = new T.Fog(C(0x050508), 7, 18);
+    isik(s, { ana: 0xffe2c4, anaG: .7, hem: .2, kenar1: 0xff3355, kenar2: 0x4fd8ff });
+    zeminEkle(s, 0x121016, .6);
+    var spot = new T.SpotLight(C(0xffffff), 4, 12, .5, .6, 1); spot.position.set(0, 7, 3); spot.target.position.set(0, 1, 0); spot.castShadow = true; s.add(spot); s.add(spot.target);
+    var masa = mesh(new T.BoxGeometry(3, .1, 1.2), mat(0x2b1d17), 0, 1.05, 0); s.add(masa);
+    [-1, 1].forEach(function (k) { s.add(mesh(new T.BoxGeometry(.08, 1.05, 1.1), mat(0x2b1d17), k * 1.4, .52, 0)); });
+    var ayak = mesh(new T.BoxGeometry(.12, .5, .12), mat(0x1b1b22, { p: .3 }), 0, 1.35, -.1); s.add(ayak);
+    var kasa = mesh(new T.BoxGeometry(2.2, 1.3, .1), mat(0x15151b, { p: .25, cc: .6 }), 0, 2.2, -.1); s.add(kasa);
+    var ek = document.createElement('canvas'); ek.width = 768; ek.height = 448;
+    var ekT = new T.CanvasTexture(ek); ekT.encoding = T.sRGBEncoding;
+    var ekran = new T.Mesh(new T.PlaneGeometry(2.05, 1.18), new T.MeshBasicMaterial({ map: ekT, toneMapped: false })); ekran.position.set(0, 2.2, -.04); s.add(ekran);
+    var isk = new T.PointLight(C(0xff3355), 0, 5); isk.position.set(0, 2.2, 1); s.add(isk);
+    ORT.pc = { s: s, omer: { p: [-2.0, 1.37, 1.6], ry: .55 }, robot: { p: [1.9, .45, 1.7], ry: -.55 },
+      guncelle: function (t, lt, c) {
+        var x = ek.getContext('2d'), w = 768, h = 448, f = lt, esik = (c && c.ozel && c.ozel.tYok) || 1.0;
+        x.fillStyle = '#0b1020'; x.fillRect(0, 0, w, h);
+        x.textAlign = 'center'; x.textBaseline = 'middle';
+        if (f < esik) { var ob = (c && c.ozel) || {}, bas = ob.pcBas || 'PC', fs = 150; x.fillStyle = '#7fb2ff'; do { x.font = '800 ' + fs + 'px "Bricolage Grotesque"'; fs -= 6; } while (x.measureText(bas).width > w - 60 && fs > 40); x.fillText(bas, w / 2, h / 2 - 20); x.font = '600 40px Inter'; x.fillText(ob.pcAlt || 'çıkış tarihi aranıyor...', w / 2, h / 2 + 90); isk.intensity = 0; }
+        else {
+          x.fillStyle = '#2a0610'; x.fillRect(0, 0, w, h);
+          x.fillStyle = '#ff3355'; x.font = '800 118px "Bricolage Grotesque"'; x.fillText((c && c.ozel && c.ozel.pcHata) || 'TARİH YOK', w / 2, h / 2); isk.intensity = 2.5;
+          var gk = Math.floor(t * 24);
+          for (var i = 0; i < 9; i++) { var y = hash(gk + i) * h, hh = 6 + hash(gk * 3 + i) * 30, dx = (hash(gk + i * 5) - .5) * 70 * (f < esik + .6 ? 1 : .35); var d = x.getImageData(0, y, w, hh); x.putImageData(d, dx, y); }
+        }
+        ekT.needsUpdate = true;
+      } };
+  })();
+}
+
+window.hazirla = function (veri) {
+  V = veri; W = veri.genislik || 720; H = veri.yukseklik || 1280;
+  tuval.width = gl.width = tmp.width = W; tuval.height = gl.height = tmp.height = H;
+  R3 = new T.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
+  R3.setPixelRatio(1); R3.setSize(W, H, false); R3.outputEncoding = T.sRGBEncoding; R3.toneMapping = T.ACESFilmicToneMapping; R3.toneMappingExposure = 1.05;
+  R3.shadowMap.enabled = true; R3.shadowMap.type = T.PCFSoftShadowMap;
+  KAM = new T.PerspectiveCamera(32, W / H, .05, 80);
+  O = KARAKTER_REF.kur(W, H, { harici: true });
+  ROB = robotKur();
+  ortamlariKur();
+  (function () { var pm = new T.PMREMGenerator(R3), oda = new T.Scene();
+    oda.add(new T.Mesh(new T.BoxGeometry(12, 12, 12), new T.MeshBasicMaterial({ color: 0x2a2630, side: T.BackSide })));
+    function pnl(x, y, z, w, h, renk, yog) { var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(renk).multiplyScalar(yog), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); oda.add(m); }
+    pnl(-3.5, 3, 4.5, 4.5, 3.5, 0xfff0e2, 2.4); pnl(4.5, 1, 3.5, 2, 4, 0xd8e6ff, .9); pnl(0, 5.5, 0, 5, 5, 0xffffff, .8); pnl(-4.5, 2, -3.5, 2, 5, 0xff3ea5, 1.4); pnl(4.5, 2, -3.5, 2, 5, 0x35e0ff, 1.2);
+    var env = pm.fromScene(oda, .04).texture; Object.keys(ORT).forEach(function (k) { ORT[k].s.environment = env; }); })();
+  var bas = 0; V.cekimler.forEach(function (c) { c._bas = bas; bas += c.sure; });
+  V.toplam = bas; return bas;
+};
+function cekimBul(t) { var s = V.cekimler, i; for (i = 0; i < s.length; i++) if (t < s[i]._bas + s[i].sure) break; return Math.min(i, s.length - 1); }
+function zarf(dizi, t) { var f = Math.round(t * (V.fps || 30)); return (dizi || [])[Math.max(0, Math.min((dizi || []).length - 1, f))] || 0; }
+function v3(a) { return new T.Vector3(a[0], a[1], a[2]); }
+
+function sahneCiz(t, i) {
+  var c = V.cekimler[i], lt = t - c._bas, ort = ORT[c.ortam], s = ort.s;
+  /* karakterler bu çekimin sahnesine taşınır */
+  var oy = c.omerYer || ort.omer, ry = c.robotYer || ort.robot;
+  if (O.kok.parent !== s) s.add(O.kok);
+  if (ROB.parent !== s) s.add(ROB);
+  O.kok.visible = c.omerGorunur !== false; ROB.visible = c.robotGorunur !== false;
+  O.kok.position.set(oy.p[0], oy.p[1], oy.p[2]); O.kok.scale.setScalar(V.omerOlcek || .78); O.kok.rotation.y = oy.ry + (c.omerDon || 0) * yum(lt / .6);
+  ROB.position.set(ry.p[0], ry.p[1], ry.p[2]); ROB.rotation.y = ry.ry;
+  var onPoz = i > 0 ? V.cekimler[i - 1].omerPoz : c.omerPoz;
+  O.ciz({ t: t, otur: !!ort.otur, agiz: zarf(V.agizO, t), poz: c.omerPoz || 'konus', onPoz: onPoz || 'konus', pozGecis: lt / .5, bak: c.bak || null });
+  robotCiz(ROB, t, zarf(V.agizR, t), c.robotDuygu);
+  if (ort.guncelle) ort.guncelle(t, lt, c);
+  /* kamera: başlangıç → bitiş, yumuşak; hafif el kamerası */
+  var k = c.kamera, f = yum(lt / c.sure);
+  var p = v3(k.p).lerp(v3(k.p2 || k.p), f), h = v3(k.h).lerp(v3(k.h2 || k.h), f);
+  p.x += Math.sin(t * .9) * .03; p.y += Math.sin(t * 1.3 + 1) * .02;
+  KAM.position.copy(p); KAM.fov = k.fov || 32; KAM.updateProjectionMatrix(); KAM.lookAt(h);
+  R3.render(s, KAM);
+}
+
+/* ---------- 2B katman ---------- */
+function altyazi(c2, t) {
+  var L = V.altyazi || [], p = null;
+  for (var i = 0; i < L.length; i++) if (t >= L[i].bas - .08 && t < L[i].son) { p = L[i]; break; }
+  if (!p) return;
+  var gir = cik((t - p.bas + .08) / .2);
+  c2.save(); c2.font = '600 31px Inter, sans-serif'; c2.textBaseline = 'middle'; c2.textAlign = 'left';
+  var mw = W - 190, sat = [[]], gen = 0, bos = c2.measureText(' ').width;
+  p.kelimeler.forEach(function (k) { var kw = c2.measureText(k.k).width; if (sat[sat.length - 1].length && gen + bos + kw > mw) { sat.push([]); gen = 0; } sat[sat.length - 1].push({ k: k, w: kw }); gen += (gen ? bos : 0) + kw; });
+  var lh = 40, kh = sat.length * lh + 26, kw2 = Math.max.apply(null, sat.map(function (s) { return s.reduce(function (a, b, j) { return a + b.w + (j ? bos : 0); }, 0); })) + 44;
+  var x0 = W / 2 - kw2 / 2, y0 = 168;
+  c2.globalAlpha = gir; c2.fillStyle = 'rgba(14,16,24,.72)'; rr(c2, x0, y0, kw2, kh, 16); c2.fill();
+  if (p.konusan === 'robot') { c2.fillStyle = '#ff8a4c'; rr(c2, x0, y0, 6, kh, 3); c2.fill(); }
+  var simdi = null; p.kelimeler.forEach(function (k) { if (t >= k.bas) simdi = k; });
+  sat.forEach(function (s, si) {
+    var sw = s.reduce(function (a, b, j) { return a + b.w + (j ? bos : 0); }, 0), x = W / 2 - sw / 2;
+    s.forEach(function (o) { c2.fillStyle = o.k === simdi ? '#ffd84a' : '#ffffff'; c2.fillText(o.k.k, x, y0 + 13 + lh / 2 + si * lh); x += o.w + bos; });
+  });
+  c2.restore();
+}
+function kinetik(c2, t, c) {
+  var K = c.kinetik; if (!K) return;
+  var lt = t - c._bas - (K.bas || 0); if (lt < 0) return;
+  var son = c.sure - (K.bas || 0);
+  var kelimeler = K.metin.indexOf('|') > -1 ? K.metin.split('|') : K.metin.split(' '), y = H * (K.y || .56), boy = K.boy || 86;
+  c2.save(); c2.textAlign = 'center'; c2.textBaseline = 'middle';
+  var cik2 = lt > son - .25 ? Math.max(0, (son - lt) / .25) : 1;
+  kelimeler.forEach(function (k, j) {
+    var f = elastik((lt - j * .12) / .5); if (f <= 0) return;
+    var yy = y + (j - (kelimeler.length - 1) / 2) * boy * 1.05;
+    c2.save(); c2.translate(W / 2, yy); c2.scale(f, f); c2.globalAlpha = Math.min(1, f) * cik2;
+    c2.font = '800 ' + boy + 'px "Bricolage Grotesque", sans-serif';
+    c2.shadowColor = K.renk || '#ffd27a'; c2.shadowBlur = 38; c2.fillStyle = '#fffaf0'; c2.fillText(k, 0, 0);
+    c2.shadowBlur = 12; c2.fillText(k, 0, 0); c2.restore();
+  });
+  c2.restore();
+}
+function balon(c2, t, c) {
+  if (!c.balon) return;
+  var lt = t - c._bas - (c.balonBas || .15), son = c.sure - .2; if (lt < 0 || lt > son) return;
+  var kim = c.balonKim === 'robot' ? ROB : O.bas, hp = new T.Vector3();
+  kim.getWorldPosition(hp); hp.y += c.balonKim === 'robot' ? .55 : .75; hp.project(KAM);
+  var x = (hp.x * .5 + .5) * W + (c.balonDx || 90), y = (-hp.y * .5 + .5) * H - 40;
+  x = Math.max(110, Math.min(W - 110, x)); y = Math.max(300, Math.min(H - 200, y));
+  var s = elastik(lt / .45) * (lt > son - .15 ? Math.max(0, (son - lt) / .15) : 1);
+  c2.save(); c2.translate(x, y); c2.scale(s, s); c2.rotate(Math.sin(t * 3) * .04);
+  c2.font = '800 44px "Bricolage Grotesque", sans-serif'; var m = c2.measureText(c.balon).width, bw = Math.max(110, m + 46), bh = 78;
+  c2.shadowColor = 'rgba(0,0,0,.35)'; c2.shadowBlur = 16; c2.shadowOffsetY = 6; c2.fillStyle = '#fff';
+  rr(c2, -bw / 2, -bh / 2, bw, bh, 32); c2.fill(); c2.beginPath(); c2.moveTo(-18, bh / 2 - 4); c2.lineTo(14, bh / 2 - 4); c2.lineTo(-30, bh / 2 + 30); c2.closePath(); c2.fill();
+  c2.shadowColor = 'transparent'; c2.fillStyle = '#16121f'; c2.textAlign = 'center'; c2.textBaseline = 'middle'; c2.fillText(c.balon, 0, 3);
+  c2.restore();
+}
+function glitch(c2, t) {
+  var g = 0, s = V.cekimler, tohum = 0;
+  for (var i = 1; i < s.length; i++) { if (s[i].kesme === 'yumusak') continue; var d = t - s[i]._bas; if (d > -.1 && d < .18) { g = 1 - Math.abs(d - .02) / .16; tohum = i; } }
+  if (g <= 0) return; g = Math.min(1, g);
+  tc.clearRect(0, 0, W, H); tc.drawImage(tuval, 0, 0); var kare = Math.floor(t * 30);
+  for (var k = 0; k < 10; k++) { var y = hash(kare * 13 + k + tohum) * H, hh = 8 + hash(kare * 7 + k) * 60, dx = (hash(kare * 3 + k * 5) - .5) * 100 * g; c2.drawImage(tmp, 0, y, W, hh, dx, y, W, hh); }
+  c2.save(); c2.globalCompositeOperation = 'lighter'; c2.globalAlpha = .3 * g; c2.drawImage(tmp, 9 * g, 0); c2.restore();
+  c2.save(); c2.globalAlpha = .45 * g; for (var n = 0; n < 5; n++) { c2.fillStyle = n % 2 ? '#49f0ff' : '#ff3ea5'; c2.fillRect(0, hash(kare + n * 31) * H, W, 2 + hash(n + kare) * 3); } c2.restore();
+}
+function marka(c2) {
+  c2.save(); c2.font = '700 25px Inter, sans-serif'; var m = c2.measureText('@omershowr').width;
+  c2.fillStyle = 'rgba(10,10,18,.55)'; rr(c2, 24, 52, m + 30, 42, 21); c2.fill();
+  c2.fillStyle = '#fff'; c2.textBaseline = 'middle'; c2.fillText('@omershowr', 39, 74); c2.restore();
+}
+function vinyet(c2) {
+  var g = c2.createRadialGradient(W / 2, H * .48, H * .3, W / 2, H * .5, H * .78); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.42)');
+  c2.fillStyle = g; c2.fillRect(0, 0, W, H);
+}
+function ciz(t) {
+  var i = cekimBul(t), c = V.cekimler[i];
+  sahneCiz(t, i);
+  var c2 = ctx; c2.setTransform(1, 0, 0, 1, 0, 0);
+  var zp = t < .3 ? 1.35 - .35 * cik(t / .3) : 1;
+  c2.save(); c2.translate(W / 2, H / 2); c2.scale(zp, zp); c2.translate(-W / 2, -H / 2); c2.drawImage(gl, 0, 0); c2.restore();
+  vinyet(c2);
+  kinetik(c2, t, c);
+  balon(c2, t, c);
+  altyazi(c2, t);
+  marka(c2);
+  glitch(c2, t);
+  if (t < .32) { c2.fillStyle = 'rgba(255,255,255,' + (1 - cik(t / .32)) + ')'; c2.fillRect(0, 0, W, H); }
+}
+window.kare = function (t) { ciz(t); return tuval.toDataURL('image/jpeg', .92); };
+window.fontlar = function () {
+  return document.fonts.ready.then(function () { return Promise.all(['800 40px "Bricolage Grotesque"', '600 20px Inter', '700 20px Inter'].map(function (f) { return document.fonts.load(f, 'ğüşİıöçĞÜŞÖÇ$'); })); }).then(function () { return true; }, function () { return false; });
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+ "stil": "veri",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "Rapor",
+   "baslik": "E-ticaret 6 ayda nasıl büyüdü?",
+   "alt": "Örnek veriyle bir büyüme hikâyesi"
+  },
+  {
+   "tur": "imza",
+   "sure": 6,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Sipariş",
+   "baslik": "Bir siparişin yolu",
+   "dugumler": [
+    {
+     "ad": "Arama",
+     "simge": "goz",
+     "not": ""
+    },
+    {
+     "ad": "Sepet",
+     "simge": "sepet",
+     "not": ""
+    },
+    {
+     "ad": "Ödeme",
+     "simge": "para",
+     "not": ""
+    },
+    {
+     "ad": "Kargo",
+     "simge": "kamyon",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 6.5,
+   "etiket": "Kanal",
+   "baslik": "Mağaza mı, internet mi?",
+   "sol": {
+    "ad": "Mağaza",
+    "simge": "ev",
+    "maddeler": [
+     "Hemen al",
+     "Dene ve gör"
+    ]
+   },
+   "sag": {
+    "ad": "İnternet",
+    "simge": "telefon",
+    "maddeler": [
+     "7/24 açık",
+     "Kapına gelir"
+    ]
+   }
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Veri Hikâyesi",
+   "baslik": "Büyüme, küçük adımların toplamıdır",
+   "alt": "Kaynak: örnek veri"
+  }
+ ]
+}

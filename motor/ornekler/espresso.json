@@ -1,0 +1,76 @@
+{
+ "stil": "mavikopya",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "Kesit A–A",
+   "baslik": "Espresso 25 saniyede nasıl çıkar?",
+   "alt": "Bir fincanın arkasındaki mühendislik"
+  },
+  {
+   "tur": "imza",
+   "sure": 7.5,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Suyun yolu",
+   "baslik": "Hazneden fincana dört durak",
+   "dugumler": [
+    {
+     "ad": "Hazne",
+     "simge": "damla",
+     "not": "soğuk"
+    },
+    {
+     "ad": "Kazan",
+     "simge": "alev",
+     "not": "93 °C"
+    },
+    {
+     "ad": "Pompa",
+     "simge": "disli",
+     "not": "9 bar"
+    },
+    {
+     "ad": "Fincan",
+     "simge": "fincan",
+     "not": "36 g"
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 6.5,
+   "etiket": "Yöntem",
+   "baslik": "Espresso mu, filtre mi?",
+   "sol": {
+    "ad": "Espresso",
+    "simge": "disli",
+    "maddeler": [
+     "9 bar basınç",
+     "25 saniye"
+    ]
+   },
+   "sag": {
+    "ad": "Filtre",
+    "simge": "damla",
+    "maddeler": [
+     "Yer çekimi",
+     "4 dakika"
+    ]
+   }
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Pafta 02",
+   "baslik": "Basınç + ısı + zaman = espresso",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

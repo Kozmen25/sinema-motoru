@@ -1,0 +1,54 @@
+{
+ "stil": "suluboya",
+ "genislik": 720,
+ "yukseklik": 1280,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "Biyoloji",
+   "baslik": "Bitkiler nasıl beslenir?",
+   "alt": "Işıktan şekere"
+  },
+  {
+   "tur": "imza",
+   "sure": 8,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Yaprağın içi",
+   "baslik": "Yaprağın içinde ne olur?",
+   "dugumler": [
+    {
+     "ad": "Işık",
+     "simge": "gunes",
+     "not": ""
+    },
+    {
+     "ad": "Su",
+     "simge": "damla",
+     "not": ""
+    },
+    {
+     "ad": "Yaprak",
+     "simge": "yaprak",
+     "not": "klorofil"
+    },
+    {
+     "ad": "Şeker",
+     "simge": "cicek",
+     "not": "+ oksijen"
+    }
+   ]
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Sulu Boya",
+   "baslik": "Soluduğun oksijen bir yapraktan geldi",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

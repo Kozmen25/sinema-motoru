@@ -1,0 +1,76 @@
+{
+ "stil": "terminal",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "Geliştirici",
+   "baslik": "Git branch nedir?",
+   "alt": "Kodda paralel evrenler"
+  },
+  {
+   "tur": "imza",
+   "sure": 7,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Akış",
+   "baslik": "Bir özelliğin yolu",
+   "dugumler": [
+    {
+     "ad": "dal aç",
+     "simge": "anahtar",
+     "not": "git switch -c"
+    },
+    {
+     "ad": "kod yaz",
+     "simge": "dosya",
+     "not": "commit"
+    },
+    {
+     "ad": "incele",
+     "simge": "goz",
+     "not": "pull request"
+    },
+    {
+     "ad": "birleştir",
+     "simge": "disli",
+     "not": "merge"
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 6.5,
+   "etiket": "Seçim",
+   "baslik": "merge mi, rebase mi?",
+   "sol": {
+    "ad": "merge",
+    "simge": "disli",
+    "maddeler": [
+     "Geçmişi korur",
+     "Birleşme izi kalır"
+    ]
+   },
+   "sag": {
+    "ad": "rebase",
+    "simge": "ok",
+    "maddeler": [
+     "Düz geçmiş",
+     "Geçmişi yeniden yazar"
+    ]
+   }
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Terminal",
+   "baslik": "Ana dalı bozmadan dene",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

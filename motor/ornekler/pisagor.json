@@ -1,0 +1,54 @@
+{
+ "stil": "tahta",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "Geometri · 1. ders",
+   "baslik": "Dik üçgenin gizli kuralı",
+   "alt": "2500 yıllık bir buluş"
+  },
+  {
+   "tur": "imza",
+   "sure": 8,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Yöntem",
+   "baslik": "Bir problemi çözme adımları",
+   "dugumler": [
+    {
+     "ad": "Oku",
+     "simge": "kitap",
+     "not": ""
+    },
+    {
+     "ad": "Çiz",
+     "simge": "dosya",
+     "not": ""
+    },
+    {
+     "ad": "Formül",
+     "simge": "terazi",
+     "not": ""
+    },
+    {
+     "ad": "Sonuç",
+     "simge": "hedef",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Kara Tahta",
+   "baslik": "İki kenarı bil, üçüncüsünü bul",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

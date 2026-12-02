@@ -1,0 +1,497 @@
+{
+ "stil": "suluboya",
+ "genislik": 720,
+ "yukseklik": 1280,
+ "sahneler": [
+  {
+   "tur": "beden",
+   "sure": 4.615,
+   "etiket": "Biyoloji",
+   "baslik": "Kalp kanı nasıl dolaştırır?",
+   "govde": "insan",
+   "parcalar": [
+    {
+     "id": "kalp",
+     "ad": "Kalp",
+     "organ": "kalp",
+     "not": "yumruk büyüklüğünde"
+    },
+    {
+     "id": "akciger",
+     "ad": "Akciğer",
+     "organ": "akciger"
+    }
+   ],
+   "vurgu": "kalp",
+   "yakinlas": false,
+   "seslendirme": "Kalbin yumruk büyüklüğünde, ama günde yaklaşık yüz bin kez atar.",
+   "kelimeZaman": [
+    [
+     0,
+     0.464
+    ],
+    [
+     0.511,
+     0.848
+    ],
+    [
+     0.894,
+     1.811
+    ],
+    [
+     1.916,
+     2.136
+    ],
+    [
+     2.194,
+     2.508
+    ],
+    [
+     2.554,
+     3.077
+    ],
+    [
+     3.111,
+     3.344
+    ],
+    [
+     3.402,
+     3.541
+    ],
+    [
+     3.576,
+     3.762
+    ],
+    [
+     3.843,
+     4.365
+    ]
+   ],
+   "bolum": "giris"
+  },
+  {
+   "tur": "beden",
+   "sure": 9.973,
+   "etiket": "Büyük dolaşım",
+   "baslik": "Akciğerden temiz kan, kalpten bedene",
+   "govde": "insan",
+   "parcalar": [
+    {
+     "id": "kalp",
+     "ad": "Kalp",
+     "organ": "kalp",
+     "not": "pompa"
+    },
+    {
+     "id": "akciger",
+     "ad": "Akciğer",
+     "organ": "akciger",
+     "not": "oksijen alır"
+    },
+    {
+     "id": "beyin",
+     "ad": "Beyin",
+     "organ": "beyin"
+    },
+    {
+     "id": "mide",
+     "ad": "Mide",
+     "organ": "mide"
+    },
+    {
+     "id": "karaciger",
+     "ad": "Karaciğer",
+     "organ": "karaciger"
+    }
+   ],
+   "akislar": [
+    {
+     "yol": [
+      "kalp",
+      "akciger",
+      "kalp"
+     ],
+     "renk": "mavi",
+     "etiket": "akciğere giden kan"
+    },
+    {
+     "yol": [
+      "kalp",
+      "beyin"
+     ],
+     "renk": "kirmizi",
+     "etiket": "oksijenli kan"
+    },
+    {
+     "yol": [
+      "kalp",
+      "mide"
+     ],
+     "renk": "kirmizi"
+    },
+    {
+     "yol": [
+      "kalp",
+      "karaciger"
+     ],
+     "renk": "kirmizi"
+    }
+   ],
+   "vurgu": "kalp",
+   "yakinlas": false,
+   "seslendirme": "Kan önce akciğerlere gider ve orada oksijen alır. Sonra kalp bu temiz kanı beyne, kaslara ve bütün organlara pompalar.",
+   "kelimeZaman": [
+    [
+     4.865,
+     5.074
+    ],
+    [
+     5.155,
+     5.341
+    ],
+    [
+     5.422,
+     6.118
+    ],
+    [
+     6.165,
+     6.525
+    ],
+    [
+     6.757,
+     6.861
+    ],
+    [
+     6.978,
+     7.245
+    ],
+    [
+     7.303,
+     7.848
+    ],
+    [
+     7.906,
+     8.394
+    ],
+    [
+     8.975,
+     9.334
+    ],
+    [
+     9.416,
+     9.776
+    ],
+    [
+     10.008,
+     10.159
+    ],
+    [
+     10.217,
+     10.53
+    ],
+    [
+     10.646,
+     10.867
+    ],
+    [
+     10.925,
+     11.575
+    ],
+    [
+     11.691,
+     12.237
+    ],
+    [
+     12.283,
+     12.365
+    ],
+    [
+     12.399,
+     12.713
+    ],
+    [
+     12.794,
+     13.363
+    ],
+    [
+     13.421,
+     14.257
+    ]
+   ],
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "beden",
+   "sure": 6.078,
+   "etiket": "Dönüş",
+   "baslik": "Kan toplardamarlarla geri döner",
+   "govde": "insan",
+   "parcalar": [
+    {
+     "id": "kalp",
+     "ad": "Kalp",
+     "organ": "kalp"
+    },
+    {
+     "id": "sagkulakcik",
+     "ad": "Sağ kulakçık",
+     "organ": "sagkulakcik",
+     "not": "kirli kan girer"
+    },
+    {
+     "id": "sagkarincik",
+     "ad": "Sağ karıncık",
+     "organ": "sagkarincik",
+     "not": "akciğere yollar"
+    },
+    {
+     "id": "beyin",
+     "ad": "Beyin",
+     "organ": "beyin"
+    },
+    {
+     "id": "mide",
+     "ad": "Mide",
+     "organ": "mide"
+    }
+   ],
+   "akislar": [
+    {
+     "yol": [
+      "beyin",
+      "kalp"
+     ],
+     "renk": "mavi",
+     "etiket": "oksijensiz kan"
+    },
+    {
+     "yol": [
+      "mide",
+      "kalp"
+     ],
+     "renk": "mavi"
+    }
+   ],
+   "vurgu": "kalp",
+   "yakinlas": 3,
+   "seslendirme": "Oksijenini bırakan kan toplardamarlarla kalbe döner ve döngü yeniden başlar.",
+   "kelimeZaman": [
+    [
+     14.919,
+     15.662
+    ],
+    [
+     15.708,
+     16.115
+    ],
+    [
+     16.196,
+     16.382
+    ],
+    [
+     16.44,
+     17.519
+    ],
+    [
+     17.577,
+     17.937
+    ],
+    [
+     17.972,
+     18.344
+    ],
+    [
+     18.576,
+     18.704
+    ],
+    [
+     18.785,
+     19.122
+    ],
+    [
+     19.191,
+     19.621
+    ],
+    [
+     19.679,
+     20.41
+    ]
+   ],
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 6.514,
+   "etiket": "Damarlar",
+   "baslik": "Atardamar mı, toplardamar mı?",
+   "sol": {
+    "ad": "Atardamar",
+    "simge": "heart-pulse",
+    "renk": "kirmizi",
+    "maddeler": [
+     "Kanı kalpten götürür",
+     "Çoğunlukla oksijenli kan",
+     "Kalın, esnek duvar"
+    ]
+   },
+   "sag": {
+    "ad": "Toplardamar",
+    "simge": "droplets",
+    "renk": "mavi",
+    "maddeler": [
+     "Kanı kalbe getirir",
+     "Çoğunlukla oksijensiz kan",
+     "Kapakçıklarla geri akmaz"
+    ]
+   },
+   "seslendirme": "Atardamarlar kanı kalpten uzaklaştırır; toplardamarlar ise geri getirir.",
+   "kelimeZaman": [
+    [
+     20.921,
+     22.013
+    ],
+    [
+     22.221,
+     22.5
+    ],
+    [
+     22.547,
+     22.965
+    ],
+    [
+     23.034,
+     24.149
+    ],
+    [
+     24.393,
+     25.472
+    ],
+    [
+     25.588,
+     25.879
+    ],
+    [
+     25.937,
+     26.134
+    ],
+    [
+     26.18,
+     26.831
+    ]
+   ],
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "beden",
+   "sure": 7.201,
+   "etiket": "Bir dakikada",
+   "baslik": "Her atış bir yolculuk başlatır",
+   "govde": "insan",
+   "parcalar": [
+    {
+     "id": "kalp",
+     "ad": "Kalp",
+     "organ": "kalp"
+    },
+    {
+     "id": "akciger",
+     "ad": "Akciğer",
+     "organ": "akciger"
+    },
+    {
+     "id": "beyin",
+     "ad": "Beyin",
+     "organ": "beyin"
+    },
+    {
+     "id": "bobrek",
+     "ad": "Böbrek",
+     "organ": "bobrek"
+    }
+   ],
+   "akislar": [
+    {
+     "yol": [
+      "kalp",
+      "beyin"
+     ],
+     "renk": "kirmizi",
+     "etiket": "giden kan"
+    },
+    {
+     "yol": [
+      "bobrek",
+      "kalp"
+     ],
+     "renk": "mavi",
+     "etiket": "dönen kan"
+    },
+    {
+     "yol": [
+      "kalp",
+      "bobrek"
+     ],
+     "renk": "kirmizi"
+    },
+    {
+     "yol": [
+      "kalp",
+      "akciger",
+      "kalp"
+     ],
+     "renk": "mavi"
+    }
+   ],
+   "vurgu": "kalp",
+   "yakinlas": false,
+   "seslendirme": "Her atış, yaklaşık bir dakikada bütün vücudu dolaşan bir yolculuğun başlangıcıdır.",
+   "kelimeZaman": [
+    [
+     27.527,
+     27.759
+    ],
+    [
+     27.841,
+     28.444
+    ],
+    [
+     28.619,
+     29.164
+    ],
+    [
+     29.222,
+     29.373
+    ],
+    [
+     29.431,
+     29.954
+    ],
+    [
+     30,
+     30.325
+    ],
+    [
+     30.348,
+     30.72
+    ],
+    [
+     30.766,
+     31.289
+    ],
+    [
+     31.335,
+     31.509
+    ],
+    [
+     31.591,
+     32.148
+    ],
+    [
+     32.194,
+     33.53
+    ]
+   ],
+   "bolum": "sonuc"
+  }
+ ]
+}

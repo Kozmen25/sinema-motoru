@@ -1,0 +1,666 @@
+{
+ "stil": "bauhaus",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3.808,
+   "etiket": "Botanik",
+   "baslik": "Bitki nasıl beslenir?",
+   "alt": "Kökten yaprağa bir yolculuk",
+   "seslendirme": "Bitkiler yemek yemez; besinlerini kendileri üretir.",
+   "kelimeZaman": [
+    [
+     0,
+     0.511
+    ],
+    [
+     0.58,
+     0.848
+    ],
+    [
+     0.906,
+     1.486
+    ],
+    [
+     1.625,
+     2.299
+    ],
+    [
+     2.345,
+     2.856
+    ],
+    [
+     2.914,
+     3.529
+    ]
+   ],
+   "bolum": "giris"
+  },
+  {
+   "tur": "beden",
+   "sure": 8.446,
+   "etiket": "Bütün bitki",
+   "baslik": "Su kökten yaprağa çıkar",
+   "govde": "bitki",
+   "parcalar": [
+    {
+     "id": "kok",
+     "ad": "Kök",
+     "organ": "kok",
+     "not": "kök tüyleri"
+    },
+    {
+     "id": "govde",
+     "ad": "Gövde",
+     "organ": "govde",
+     "not": "su ve şeker boruları"
+    },
+    {
+     "id": "yaprak",
+     "ad": "Yaprak",
+     "organ": "yaprak",
+     "not": "besin üretir"
+    },
+    {
+     "id": "cicek",
+     "ad": "Çiçek",
+     "organ": "cicek"
+    }
+   ],
+   "akislar": [
+    {
+     "yol": [
+      "kok",
+      "govde",
+      "yaprak"
+     ],
+     "renk": "mavi",
+     "etiket": "su ve mineral"
+    },
+    {
+     "yol": [
+      "hava",
+      "yaprak"
+     ],
+     "renk": "gri",
+     "etiket": "karbondioksit"
+    },
+    {
+     "yol": [
+      "gunes",
+      "yaprak"
+     ],
+     "renk": "sari",
+     "etiket": "güneş ışığı"
+    }
+   ],
+   "vurgu": "yaprak",
+   "yakinlas": false,
+   "seslendirme": "Kökler, ince kök tüyleriyle topraktan suyu emer. Su, gövdedeki ince borulardan yapraklara çıkar.",
+   "kelimeZaman": [
+    [
+     4.087,
+     4.841
+    ],
+    [
+     5.074,
+     5.375
+    ],
+    [
+     5.445,
+     5.666
+    ],
+    [
+     5.724,
+     6.316
+    ],
+    [
+     6.374,
+     7.001
+    ],
+    [
+     7.07,
+     7.314
+    ],
+    [
+     7.384,
+     7.895
+    ],
+    [
+     8.301,
+     8.835
+    ],
+    [
+     8.998,
+     9.671
+    ],
+    [
+     9.752,
+     9.996
+    ],
+    [
+     10.066,
+     10.704
+    ],
+    [
+     10.762,
+     11.32
+    ],
+    [
+     11.378,
+     11.923
+    ]
+   ],
+   "bolum": "giris"
+  },
+  {
+   "tur": "beden",
+   "sure": 13.445,
+   "etiket": "Yaprağın yüzeyi",
+   "baslik": "Damarlar suyu her hücreye taşır",
+   "govde": "yaprak",
+   "parcalar": [
+    {
+     "id": "sap",
+     "ad": "Yaprak sapı",
+     "organ": "sap",
+     "not": "su girer"
+    },
+    {
+     "id": "anadamar",
+     "ad": "Orta damar",
+     "organ": "anadamar"
+    },
+    {
+     "id": "yandamar",
+     "ad": "Yan damar",
+     "organ": "yandamar"
+    },
+    {
+     "id": "kilcal",
+     "ad": "Kılcal damarlar",
+     "organ": "kilcal",
+     "not": "her hücreye"
+    },
+    {
+     "id": "gozenek",
+     "ad": "Gözenek",
+     "organ": "gozenek",
+     "not": "CO₂ girer"
+    }
+   ],
+   "akislar": [
+    {
+     "yol": [
+      "sap",
+      "anadamar"
+     ],
+     "renk": "mavi",
+     "etiket": "su"
+    },
+    {
+     "yol": [
+      "anadamar",
+      "sap"
+     ],
+     "renk": "turuncu",
+     "etiket": "şeker"
+    },
+    {
+     "yol": [
+      "hava",
+      "gozenek"
+     ],
+     "renk": "gri",
+     "etiket": "karbondioksit"
+    }
+   ],
+   "vurgu": "gozenek",
+   "yakinlas": 4.5,
+   "seslendirme": "Yaprakta su önce orta damara, sonra yan damarlara ve kılcal damarlarla her hücreye ulaşır. Alt yüzeydeki minik gözenekler açılıp kapanarak havadan karbondioksit alır.",
+   "kelimeZaman": [
+    [
+     12.585,
+     13.154
+    ],
+    [
+     13.224,
+     13.491
+    ],
+    [
+     13.63,
+     13.897
+    ],
+    [
+     14.002,
+     14.269
+    ],
+    [
+     14.327,
+     14.942
+    ],
+    [
+     15.093,
+     15.43
+    ],
+    [
+     15.488,
+     15.685
+    ],
+    [
+     15.755,
+     16.382
+    ],
+    [
+     16.544,
+     16.66
+    ],
+    [
+     16.742,
+     17.183
+    ],
+    [
+     17.252,
+     18.042
+    ],
+    [
+     18.262,
+     18.483
+    ],
+    [
+     18.518,
+     18.936
+    ],
+    [
+     18.959,
+     19.644
+    ],
+    [
+     20.294,
+     20.596
+    ],
+    [
+     20.631,
+     21.223
+    ],
+    [
+     21.281,
+     21.513
+    ],
+    [
+     21.548,
+     22.117
+    ],
+    [
+     22.198,
+     22.558
+    ],
+    [
+     22.605,
+     23.197
+    ],
+    [
+     23.487,
+     23.951
+    ],
+    [
+     24.021,
+     24.88
+    ],
+    [
+     24.927,
+     25.379
+    ]
+   ],
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "beden",
+   "sure": 8.556,
+   "etiket": "Yaprağın içi",
+   "baslik": "Şekeri kloroplast yapar",
+   "govde": "hucre",
+   "parcalar": [
+    {
+     "id": "kloroplast",
+     "ad": "Kloroplast",
+     "organ": "kloroplast",
+     "not": "fotosentez"
+    },
+    {
+     "id": "cekirdek",
+     "ad": "Çekirdek",
+     "organ": "cekirdek",
+     "not": "yönetir"
+    },
+    {
+     "id": "mitokondri",
+     "ad": "Mitokondri",
+     "organ": "mitokondri",
+     "not": "enerji"
+    },
+    {
+     "id": "koful",
+     "ad": "Koful",
+     "organ": "koful",
+     "not": "su deposu"
+    },
+    {
+     "id": "zar",
+     "ad": "Hücre duvarı",
+     "organ": "zar"
+    }
+   ],
+   "akislar": [
+    {
+     "yol": [
+      "kloroplast",
+      "mitokondri"
+     ],
+     "renk": "sari",
+     "etiket": "şeker"
+    }
+   ],
+   "vurgu": "kloroplast",
+   "yakinlas": true,
+   "seslendirme": "Yaprağın her hücresinde kloroplastlar var. Işığın enerjisiyle su ve karbondioksitten şeker yaparlar.",
+   "kelimeZaman": [
+    [
+     26.018,
+     26.61
+    ],
+    [
+     26.714,
+     26.889
+    ],
+    [
+     26.935,
+     27.55
+    ],
+    [
+     27.597,
+     28.491
+    ],
+    [
+     28.537,
+     28.944
+    ],
+    [
+     29.489,
+     29.942
+    ],
+    [
+     30.035,
+     31.045
+    ],
+    [
+     31.266,
+     31.533
+    ],
+    [
+     31.614,
+     31.695
+    ],
+    [
+     31.765,
+     32.821
+    ],
+    [
+     32.891,
+     33.204
+    ],
+    [
+     33.286,
+     33.982
+    ]
+   ],
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "beden",
+   "sure": 6.229,
+   "etiket": "Dağıtım",
+   "baslik": "Şeker bütün bitkiye dağılır",
+   "govde": "bitki",
+   "parcalar": [
+    {
+     "id": "yaprak",
+     "ad": "Yaprak",
+     "organ": "yaprak"
+    },
+    {
+     "id": "cicek",
+     "ad": "Çiçek",
+     "organ": "cicek",
+     "not": "büyür"
+    },
+    {
+     "id": "kok",
+     "ad": "Kök",
+     "organ": "kok",
+     "not": "depolar"
+    }
+   ],
+   "akislar": [
+    {
+     "yol": [
+      "yaprak",
+      "govde",
+      "kok"
+     ],
+     "renk": "turuncu",
+     "etiket": "şeker"
+    },
+    {
+     "yol": [
+      "yaprak",
+      "cicek"
+     ],
+     "renk": "turuncu"
+    }
+   ],
+   "vurgu": "kok",
+   "yakinlas": false,
+   "seslendirme": "Üretilen şeker başka borulardan köklere ve çiçeklere taşınır; bitki onunla büyür.",
+   "kelimeZaman": [
+    [
+     34.528,
+     35.027
+    ],
+    [
+     35.097,
+     35.445
+    ],
+    [
+     35.515,
+     35.84
+    ],
+    [
+     35.875,
+     36.571
+    ],
+    [
+     36.722,
+     37.21
+    ],
+    [
+     37.245,
+     37.315
+    ],
+    [
+     37.361,
+     37.883
+    ],
+    [
+     37.93,
+     38.592
+    ],
+    [
+     38.812,
+     39.172
+    ],
+    [
+     39.242,
+     39.602
+    ],
+    [
+     39.671,
+     40.182
+    ]
+   ],
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 8.765,
+   "etiket": "Sık yanlış",
+   "baslik": "Bitki toprağı mı yer?",
+   "sol": {
+    "ad": "Yanlış",
+    "simge": "shovel",
+    "renk": "kahverengi",
+    "maddeler": [
+     "Topraktan beslenir",
+     "Toprak azalır"
+    ]
+   },
+   "sag": {
+    "ad": "Doğru",
+    "simge": "sun",
+    "renk": "sari",
+    "maddeler": [
+     "Besinini kendi üretir",
+     "Kütlesi havadan gelir"
+    ]
+   },
+   "seslendirme": "Yaygın bir yanlış: bitki toprağı yiyerek büyümez. Kütlesinin çoğu havadaki karbondioksitten gelir.",
+   "kelimeZaman": [
+    [
+     40.786,
+     41.274
+    ],
+    [
+     41.332,
+     41.494
+    ],
+    [
+     41.564,
+     42.26
+    ],
+    [
+     42.435,
+     42.771
+    ],
+    [
+     42.818,
+     43.282
+    ],
+    [
+     43.328,
+     43.735
+    ],
+    [
+     43.793,
+     44.559
+    ],
+    [
+     45.163,
+     45.871
+    ],
+    [
+     45.929,
+     46.266
+    ],
+    [
+     46.544,
+     47.09
+    ],
+    [
+     47.148,
+     48.356
+    ],
+    [
+     48.414,
+     48.948
+    ]
+   ],
+   "bolum": "gelisme"
+  },
+  {
+   "tur": "beden",
+   "sure": 6.2,
+   "etiket": "Özet",
+   "baslik": "Her yaprak küçük bir mutfak",
+   "govde": "bitki",
+   "parcalar": [
+    {
+     "id": "yaprak",
+     "ad": "Yaprak",
+     "organ": "yaprak",
+     "not": "güneşle çalışır"
+    },
+    {
+     "id": "kok",
+     "ad": "Kök",
+     "organ": "kok"
+    }
+   ],
+   "akislar": [
+    {
+     "yol": [
+      "kok",
+      "govde",
+      "yaprak"
+     ],
+     "renk": "mavi",
+     "etiket": "su"
+    },
+    {
+     "yol": [
+      "yaprak",
+      "govde",
+      "kok"
+     ],
+     "renk": "turuncu",
+     "etiket": "şeker"
+    }
+   ],
+   "vurgu": "yaprak",
+   "yakinlas": false,
+   "seslendirme": "Her yaprak, güneşle çalışan küçük bir mutfaktır.",
+   "kelimeZaman": [
+    [
+     49.551,
+     49.795
+    ],
+    [
+     49.888,
+     50.608
+    ],
+    [
+     50.817,
+     51.316
+    ],
+    [
+     51.374,
+     51.839
+    ],
+    [
+     51.908,
+     52.222
+    ],
+    [
+     52.257,
+     52.396
+    ],
+    [
+     52.442,
+     53.545
+    ]
+   ],
+   "bolum": "sonuc"
+  }
+ ]
+}

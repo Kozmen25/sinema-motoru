@@ -1,0 +1,61 @@
+{
+ "stil": "studyo",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "Girişim",
+   "baslik": "Bir fikir nasıl şirkete dönüşür?",
+   "alt": "Üç aşamada büyüme"
+  },
+  {
+   "tur": "imza",
+   "sure": 8,
+   "imza": {
+    "etiket": "Üç aşama",
+    "baslik": "Fikirden ürüne üç adım",
+    "adimlar": [
+     "Fikir",
+     "Deneme",
+     "Ürün"
+    ],
+    "notlar": [
+     "1 kişi",
+     "10 kişi",
+     "1000+"
+    ]
+   }
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 6.5,
+   "etiket": "Strateji",
+   "baslik": "Hızlı mı, kusursuz mu?",
+   "sol": {
+    "ad": "Hızlı",
+    "simge": "simsek",
+    "maddeler": [
+     "Erken geri bildirim",
+     "Hata payı yüksek"
+    ]
+   },
+   "sag": {
+    "ad": "Kusursuz",
+    "simge": "hedef",
+    "maddeler": [
+     "Cilalı ilk izlenim",
+     "Geç pazara çıkar"
+    ]
+   }
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Stüdyo 3B",
+   "baslik": "Küçük başla, ölçerek büyü",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

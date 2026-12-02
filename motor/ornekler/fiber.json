@@ -1,0 +1,76 @@
+{
+ "stil": "neon",
+ "genislik": 720,
+ "yukseklik": 1280,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "Teknoloji",
+   "baslik": "İnternet ışıkla mı geliyor?",
+   "alt": "Fiber optiğin kısa hikâyesi"
+  },
+  {
+   "tur": "imza",
+   "sure": 7,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Mesaj",
+   "baslik": "Bir mesajın yolculuğu",
+   "dugumler": [
+    {
+     "ad": "Telefon",
+     "simge": "telefon",
+     "not": ""
+    },
+    {
+     "ad": "Kablo",
+     "simge": "simsek",
+     "not": "ışık"
+    },
+    {
+     "ad": "Sunucu",
+     "simge": "sunucu",
+     "not": ""
+    },
+    {
+     "ad": "Alıcı",
+     "simge": "mesaj",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 6.5,
+   "etiket": "Kablo",
+   "baslik": "Bakır mı, fiber mi?",
+   "sol": {
+    "ad": "Bakır",
+    "simge": "miknatis",
+    "maddeler": [
+     "Elektrik sinyali",
+     "Mesafede zayıflar"
+    ]
+   },
+   "sag": {
+    "ad": "Fiber",
+    "simge": "simsek",
+    "maddeler": [
+     "Işık sinyali",
+     "Uzakta da güçlü"
+    ]
+   }
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Neon Gece",
+   "baslik": "Mesajın, cam bir telin içinde ışık olarak yol alır",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "stil": "harita",
+ "genislik": 1280,
+ "yukseklik": 720,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "Tarih",
+   "baslik": "İpek Yolu nasıl işledi?",
+   "alt": "Doğu ile Batı arasında 6000 km"
+  },
+  {
+   "tur": "imza",
+   "sure": 7,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Bir ipek topu",
+   "baslik": "Bir ipek topunun yolculuğu",
+   "dugumler": [
+    {
+     "ad": "Çin",
+     "simge": "agac",
+     "not": "üretim"
+    },
+    {
+     "ad": "Kervan",
+     "simge": "kamyon",
+     "not": "aylar"
+    },
+    {
+     "ad": "Han",
+     "simge": "ev",
+     "not": "mola"
+    },
+    {
+     "ad": "Pazar",
+     "simge": "para",
+     "not": "satış"
+    }
+   ]
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Eski Harita",
+   "baslik": "Yollar yalnız mal değil, fikir de taşıdı",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

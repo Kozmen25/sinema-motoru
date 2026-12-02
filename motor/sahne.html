@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Stil Defteri sahne</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap">
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="lucide.js"></script>
+<script src="cizerler.js"></script>
+<script src="ses.js"></script>
+<script>
+  var tuval = document.getElementById('c'), ctx = tuval.getContext('2d'), is = null;
+  var ara = document.createElement('canvas'), araCtx = ara.getContext('2d');
+  /* storyboard'u yükle; toplam süreyi (saniye) döndürür */
+  window.hazirla = function (sb) {
+    var S = STIL.STILLER.filter(function (x) { return x.id === sb.stil; })[0];
+    if (!S) throw new Error('Bilinmeyen stil: ' + sb.stil);
+    tuval.width = ara.width = sb.genislik; tuval.height = ara.height = sb.yukseklik;
+    is = { S: S, sahneler: sb.sahneler, ayar: { altyazi: !!sb.altyazi } };
+    return STIL.sureToplam(sb.sahneler);
+  };
+  function ciz(c, t) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); STIL.storyboard(c, tuval.width, tuval.height, t, is.S, is.sahneler, is.ayar); c.restore(); }
+  window.srt = function () { return STIL.altyaziSRT(is.sahneler); };
+  /* t saniyesindeki kare; alt > 1 ise obtüratör süresi boyunca alt karelerin ortalaması (hareket bulanıklığı) */
+  window.kare = function (t, alt, obturator) {
+    alt = alt || 1;
+    if (alt > 1 && STIL.gecisteMi(t, is.S, is.sahneler)) alt = Math.max(alt, 24);
+    if (alt <= 1) ciz(ctx, t);
+    else {
+      for (var k = 0; k < alt; k++) {
+        ciz(araCtx, t + (k / (alt - 1) - .5) * obturator);
+        ctx.globalAlpha = 1 / (k + 1); ctx.drawImage(ara, 0, 0); ctx.globalAlpha = 1;
+      }
+    }
+    return tuval.toDataURL('image/jpeg', 0.93);
+  };
+  window.stilBilgi = function (id) { var S = STIL.STILLER.filter(function (x) { return x.id === id; })[0]; return S ? { gren: (S.tema && S.tema.gren) || 6, rend: S.rend } : null; };
+  window.fontlar = function () {
+    var ornek = 'ğüşİıöçĞÜŞÖÇ';
+    return document.fonts.ready
+      .then(function () { return Promise.all(['800 40px "Bricolage Grotesque"', '500 20px "IBM Plex Mono"', '700 30px Caveat'].map(function (f) { return document.fonts.load(f, ornek); })); })
+      .then(function () { return true; }, function () { return false; });
+  };
+</script>
+</body>
+</html>

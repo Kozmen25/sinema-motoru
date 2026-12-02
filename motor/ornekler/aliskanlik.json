@@ -1,0 +1,76 @@
+{
+ "stil": "kinetik",
+ "genislik": 1080,
+ "yukseklik": 1080,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3.4,
+   "etiket": "Kısa ders",
+   "baslik": "Neden bırakıyoruz?",
+   "alt": "Alışkanlıklar hakkında bir gerçek"
+  },
+  {
+   "tur": "imza",
+   "sure": 8,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Döngü",
+   "baslik": "Alışkanlık döngüsü",
+   "dugumler": [
+    {
+     "ad": "İşaret",
+     "simge": "goz",
+     "not": ""
+    },
+    {
+     "ad": "İstek",
+     "simge": "kalp",
+     "not": ""
+    },
+    {
+     "ad": "Davranış",
+     "simge": "simsek",
+     "not": ""
+    },
+    {
+     "ad": "Ödül",
+     "simge": "yildiz",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 6.5,
+   "etiket": "Seçim",
+   "baslik": "Hangisi kalıcı?",
+   "sol": {
+    "ad": "İrade",
+    "simge": "simsek",
+    "maddeler": [
+     "Çabuk tükenir",
+     "Güne bağlı"
+    ]
+   },
+   "sag": {
+    "ad": "Sistem",
+    "simge": "disli",
+    "maddeler": [
+     "Kendi döner",
+     "Her gün aynı"
+    ]
+   }
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Kinetik Tipo",
+   "baslik": "Bugün küçük bir adım at.",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

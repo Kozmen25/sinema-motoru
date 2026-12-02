@@ -1,0 +1,54 @@
+{
+ "stil": "risograf",
+ "genislik": 720,
+ "yukseklik": 1280,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "Etkinlik",
+   "baslik": "Mahalle festivali geliyor",
+   "alt": "Üç gün, tek sokak"
+  },
+  {
+   "tur": "imza",
+   "sure": 6.5,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Program",
+   "baslik": "Festival günü",
+   "dugumler": [
+    {
+     "ad": "Kapılar",
+     "simge": "ev",
+     "not": "10:00"
+    },
+    {
+     "ad": "Atölye",
+     "simge": "disli",
+     "not": "13:00"
+    },
+    {
+     "ad": "Yemek",
+     "simge": "fincan",
+     "not": "17:00"
+    },
+    {
+     "ad": "Konser",
+     "simge": "yildiz",
+     "not": "20:00"
+    }
+   ]
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Risograf",
+   "baslik": "14—16 Haziran · herkes davetli",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

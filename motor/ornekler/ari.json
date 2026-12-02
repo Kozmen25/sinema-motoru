@@ -1,0 +1,54 @@
+{
+ "stil": "kolaj",
+ "genislik": 720,
+ "yukseklik": 1280,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "Doğa",
+   "baslik": "Arılar balı nasıl yapar?",
+   "alt": "Çiçekten kavanoza"
+  },
+  {
+   "tur": "imza",
+   "sure": 10,
+   "imza": {}
+  },
+  {
+   "tur": "akis",
+   "sure": 6.5,
+   "etiket": "Yolculuk",
+   "baslik": "Bal kavanoza nasıl gelir?",
+   "dugumler": [
+    {
+     "ad": "Çiçek",
+     "simge": "cicek",
+     "not": "nektar"
+    },
+    {
+     "ad": "Arı",
+     "simge": "ari",
+     "not": "taşır"
+    },
+    {
+     "ad": "Kovan",
+     "simge": "ev",
+     "not": "35 °C"
+    },
+    {
+     "ad": "Bal",
+     "simge": "damla",
+     "not": "olgun"
+    }
+   ]
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Kâğıt Kolaj",
+   "baslik": "Her kaşıkta binlerce yolculuk var",
+   "alt": "Stil Defteri"
+  }
+ ]
+}

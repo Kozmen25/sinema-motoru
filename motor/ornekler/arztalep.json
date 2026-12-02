@@ -1,0 +1,48 @@
+{
+ "stil": "bauhaus",
+ "genislik": 1080,
+ "yukseklik": 1080,
+ "sahneler": [
+  {
+   "tur": "baslik",
+   "sure": 3,
+   "etiket": "ekonomi 101",
+   "baslik": "fiyatı kim belirler?",
+   "alt": "arz ve talebin dengesi"
+  },
+  {
+   "tur": "imza",
+   "sure": 7,
+   "imza": {}
+  },
+  {
+   "tur": "karsilastirma",
+   "sure": 6.5,
+   "etiket": "iki durum",
+   "baslik": "kıtlık mı, bolluk mu?",
+   "sol": {
+    "ad": "kıtlık",
+    "simge": "kumsaati",
+    "maddeler": [
+     "talep yüksek",
+     "fiyat artar"
+    ]
+   },
+   "sag": {
+    "ad": "bolluk",
+    "simge": "sepet",
+    "maddeler": [
+     "arz yüksek",
+     "fiyat düşer"
+    ]
+   }
+  },
+  {
+   "tur": "kapanis",
+   "sure": 3,
+   "etiket": "Bauhaus Blok",
+   "baslik": "fiyat, iki çizginin buluştuğu yerdir",
+   "alt": "Stil Defteri"
+  }
+ ]
+}
