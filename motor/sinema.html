@@ -9,7 +9,9 @@
 <body>
 <canvas id="c"></canvas>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="karakter-ref.js"></script>
+<script src="karakter-omer2.js"></script>
+<script src="robot-tahta.js"></script>
+<script src="temalar.js"></script>
 <script>
 /*
   Sinema modu: tam kare 3B sahneler, Ömer karakteri + robot arkadaş diyalogu,
@@ -236,15 +238,17 @@ function ortamlariKur() {
 }
 
 window.hazirla = function (veri) {
+  window.TEMA_KUR_HAZIR = false;
   V = veri; W = veri.genislik || 720; H = veri.yukseklik || 1280;
   tuval.width = gl.width = tmp.width = W; tuval.height = gl.height = tmp.height = H;
   R3 = new T.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
   R3.setPixelRatio(1); R3.setSize(W, H, false); R3.outputEncoding = T.sRGBEncoding; R3.toneMapping = T.ACESFilmicToneMapping; R3.toneMappingExposure = 1.05;
   R3.shadowMap.enabled = true; R3.shadowMap.type = T.PCFSoftShadowMap;
   KAM = new T.PerspectiveCamera(32, W / H, .05, 80);
-  O = KARAKTER_REF.kur(W, H, { harici: true });
-  ROB = robotKur();
+  O = KARAKTER_OMER2.kur(W, H, { harici: true });
+  ROB = ROBOT_TAHTA.kur();
   ortamlariKur();
+  if (window.temalariKur) temalariKur();
   (function () { var pm = new T.PMREMGenerator(R3), oda = new T.Scene();
     oda.add(new T.Mesh(new T.BoxGeometry(12, 12, 12), new T.MeshBasicMaterial({ color: 0x2a2630, side: T.BackSide })));
     function pnl(x, y, z, w, h, renk, yog) { var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(renk).multiplyScalar(yog), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); oda.add(m); }
